@@ -1,0 +1,81 @@
+{
+  "buses": {
+    "B1": {
+      "garage": "west",
+      "lift": true,
+      "places": 10,
+      "reserveKWh": 5
+    },
+    "B2": {
+      "garage": "west",
+      "lift": true,
+      "places": 6,
+      "reserveKWh": 5
+    },
+    "B3": {
+      "garage": "east",
+      "lift": false,
+      "places": 12,
+      "reserveKWh": 4
+    }
+  },
+  "garages": {
+    "west": {
+      "gridKw": 48,
+      "pvKw": 25,
+      "ports": [
+        "GW1",
+        "GW2"
+      ],
+      "maxConcurrent": 2
+    },
+    "east": {
+      "gridKw": 25,
+      "pvKw": 18,
+      "ports": [
+        "GE1"
+      ],
+      "maxConcurrent": 1
+    }
+  },
+  "ports": {
+    "GW1": {
+      "maxKw": 28,
+      "requiresLiftBay": true
+    },
+    "GW2": {
+      "maxKw": 24,
+      "requiresLiftBay": false
+    },
+    "GE1": {
+      "maxKw": 22,
+      "requiresLiftBay": false
+    }
+  },
+  "trips": {
+    "T7": {
+      "from": "west",
+      "earliest": 182,
+      "latest": 209,
+      "minSeats": 5,
+      "lift": true,
+      "routeKWh": [
+        11,
+        13
+      ],
+      "gridAllowed": true
+    },
+    "T8": {
+      "from": "west",
+      "earliest": 212,
+      "latest": 243,
+      "minSeats": 6,
+      "lift": true,
+      "routeKWh": [
+        9,
+        11
+      ],
+      "gridAllowed": true
+    }
+  }
+}

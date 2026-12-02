@@ -1,0 +1,166 @@
+{
+  "events": [
+    {
+      "receivedAt": 78,
+      "device": "yard-west",
+      "type": "arrive",
+      "payload": {
+        "bus": "B1",
+        "driver": "D7",
+        "at": 77
+      }
+    },
+    {
+      "receivedAt": 91,
+      "device": "B1",
+      "type": "energy",
+      "payload": {
+        "kWh": [
+          17.4,
+          18.3
+        ],
+        "epoch": "e9",
+        "at": 89
+      }
+    },
+    {
+      "receivedAt": 99,
+      "device": "GW1",
+      "type": "bind",
+      "payload": {
+        "bus": "B1",
+        "key": "cp9",
+        "stage": "connected",
+        "epoch": "b4",
+        "at": 98
+      }
+    },
+    {
+      "receivedAt": 111,
+      "device": "GW1",
+      "type": "energy",
+      "payload": {
+        "bus": "B1",
+        "key": "cp9",
+        "from": 99,
+        "to": 110,
+        "kWh": [
+          1.2,
+          1.5
+        ]
+      }
+    },
+    {
+      "receivedAt": 115,
+      "device": "PV-west",
+      "type": "source",
+      "payload": {
+        "id": "s7",
+        "from": 99,
+        "to": 110,
+        "kWh": [
+          1.1,
+          1.5
+        ]
+      }
+    },
+    {
+      "receivedAt": 127,
+      "device": "B1",
+      "type": "link",
+      "payload": {
+        "stage": "offline",
+        "at": 126
+      }
+    },
+    {
+      "receivedAt": 138,
+      "device": "PV-west",
+      "type": "source",
+      "payload": {
+        "id": "s7r",
+        "replaces": "s7",
+        "from": 99,
+        "to": 110,
+        "kWh": [
+          0.2,
+          0.6
+        ]
+      }
+    },
+    {
+      "receivedAt": 143,
+      "device": "GW1",
+      "type": "bind",
+      "payload": {
+        "bus": "B2",
+        "key": "cp6",
+        "stage": "connected",
+        "epoch": "b2",
+        "at": 61
+      }
+    },
+    {
+      "receivedAt": 152,
+      "device": "B2",
+      "type": "energy",
+      "payload": {
+        "kWh": [
+          20,
+          21
+        ],
+        "epoch": "g7",
+        "at": 151
+      }
+    },
+    {
+      "receivedAt": 167,
+      "device": "yard-west",
+      "type": "seat",
+      "payload": {
+        "bus": "B2",
+        "trip": "T7",
+        "lift": "ready",
+        "driver": "D8",
+        "at": 165
+      }
+    },
+    {
+      "receivedAt": 171,
+      "device": "GRID-west",
+      "type": "source",
+      "payload": {
+        "id": "s8",
+        "from": 110,
+        "to": 165,
+        "kWh": [
+          2.5,
+          3.1
+        ]
+      }
+    },
+    {
+      "receivedAt": 185,
+      "device": "GW1",
+      "type": "bind",
+      "payload": {
+        "bus": "B1",
+        "key": "cp9",
+        "stage": "disconnected",
+        "epoch": "b4",
+        "at": 184
+      }
+    },
+    {
+      "receivedAt": 195,
+      "device": "yard-west",
+      "type": "dispatch",
+      "payload": {
+        "bus": "B2",
+        "trip": "T7",
+        "driver": "D8",
+        "at": 193
+      }
+    }
+  ]
+}
