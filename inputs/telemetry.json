@@ -140,6 +140,20 @@
       }
     },
     {
+      "receivedAt": 181,
+      "device": "B1",
+      "type": "energy",
+      "payload": {
+        "kWh": [
+          18.3,
+          19
+        ],
+        "epoch": "e9",
+        "at": 179,
+        "chargeKey": "cp9"
+      }
+    },
+    {
       "receivedAt": 185,
       "device": "GW1",
       "type": "bind",
