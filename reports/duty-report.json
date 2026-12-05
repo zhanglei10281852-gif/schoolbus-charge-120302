@@ -1,0 +1,7014 @@
+{
+  "title": "校车值班全流程剧本报告",
+  "seedReport": {
+    "title": "校车接驳值班服务报告",
+    "asOf": 195,
+    "generatedAt": 195,
+    "inputs": {
+      "buses": 3,
+      "garages": 2,
+      "ports": 3,
+      "trips": 2,
+      "frames": 14
+    },
+    "notices": [
+      {
+        "code": "gateway-offline",
+        "message": "车载网关 B1 于 126 分钟失联，补报回执需按代次核对",
+        "details": {
+          "bus": "B1",
+          "at": 126,
+          "seq": 6
+        },
+        "at": 127
+      },
+      {
+        "code": "source-replacement",
+        "message": "来源 s7r 替换 s7（99-110），旧记录不重复计量",
+        "details": {
+          "sourceId": "s7r",
+          "replaces": "s7",
+          "interval": {
+            "lo": 0.2,
+            "hi": 0.6
+          },
+          "seq": 7
+        },
+        "at": 138
+      },
+      {
+        "code": "stale-bind-replay",
+        "message": "迟到重送的旧插枪回执 GW1/cp6/b2/B2（观察 61，收件 143）无对应电量/车载反馈，已排除出当前占用与计量",
+        "details": {
+          "generationId": "GW1/cp6/b2/B2",
+          "reasons": [
+            "late-replay-of-older-generation",
+            "no-correlated-energy-feedback"
+          ]
+        }
+      },
+      {
+        "code": "source-superseded",
+        "message": "来源 s7 已被 s7r 替换，计量时排除旧记录",
+        "details": {
+          "sourceId": "s7",
+          "replacedBy": "s7r"
+        }
+      }
+    ],
+    "trips": [
+      {
+        "tripId": "T7",
+        "trip": {
+          "from": "west",
+          "earliest": 182,
+          "latest": 209,
+          "minSeats": 5,
+          "lift": true,
+          "routeKWh": [
+            11,
+            13
+          ],
+          "gridAllowed": true,
+          "id": "T7"
+        },
+        "at": 195,
+        "status": "delivered",
+        "evaluation": {
+          "tripId": "T7",
+          "trip": {
+            "from": "west",
+            "earliest": 182,
+            "latest": 209,
+            "minSeats": 5,
+            "lift": true,
+            "routeKWh": [
+              11,
+              13
+            ],
+            "gridAllowed": true,
+            "id": "T7"
+          },
+          "at": 193,
+          "phase": "dispatch",
+          "assignment": {
+            "tripId": "T7",
+            "bus": "B2",
+            "driver": "D8",
+            "assignedAt": 165,
+            "source": "witness",
+            "by": "yard-west"
+          },
+          "bus": {
+            "id": "B2",
+            "lift": true,
+            "places": 6,
+            "reserveKWh": 5,
+            "garage": "west"
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 193,
+                "earliest": 182,
+                "latest": 209,
+                "state": "in-window",
+                "phase": "dispatch"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": true,
+              "detail": {
+                "assignment": {
+                  "tripId": "T7",
+                  "bus": "B2",
+                  "driver": "D8",
+                  "assignedAt": 165,
+                  "source": "witness",
+                  "by": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "in-garage",
+              "ok": true,
+              "detail": {
+                "inGarage": true,
+                "sinceAt": 165,
+                "garage": "west",
+                "lastPresenceAt": 165,
+                "lastLeaveAt": null
+              }
+            },
+            {
+              "code": "garage-match",
+              "ok": true,
+              "detail": {
+                "busGarage": "west",
+                "tripFrom": "west",
+                "presenceGarage": "west"
+              }
+            },
+            {
+              "code": "lift-capability",
+              "ok": true,
+              "detail": {
+                "busLift": true,
+                "tripLift": true
+              }
+            },
+            {
+              "code": "lift-witness",
+              "ok": true,
+              "detail": {
+                "witness": {
+                  "at": 165,
+                  "lift": "ready",
+                  "driver": "D8",
+                  "reader": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true,
+              "detail": {
+                "places": 6,
+                "observedAvailable": 6,
+                "minSeats": 5
+              }
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true,
+              "detail": {
+                "driver": "D8",
+                "source": "witness"
+              }
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true,
+              "detail": {
+                "latestAttestation": {
+                  "driver": "D8",
+                  "at": 193
+                }
+              }
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true,
+              "detail": {
+                "snapshotAt": 151,
+                "energyInterval": {
+                  "lo": 20,
+                  "hi": 21
+                },
+                "provableKwh": 20,
+                "requiredKwh": {
+                  "lo": 16,
+                  "hi": 18
+                },
+                "marginKwh": 2,
+                "routeInterval": [
+                  11,
+                  13
+                ],
+                "reserveKWh": 5
+              }
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true,
+              "detail": {
+                "overlaps": []
+              }
+            }
+          ],
+          "blockers": [],
+          "ok": true
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "lift-witness"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": true,
+                  "detail": {
+                    "presence": {
+                      "inGarage": true,
+                      "sinceAt": 77,
+                      "garage": "west",
+                      "lastPresenceAt": 77,
+                      "lastLeaveAt": null
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 179,
+                    "energyInterval": {
+                      "lo": 18.3,
+                      "hi": 19
+                    },
+                    "provableKwh": 18.3,
+                    "requiredKwh": {
+                      "lo": 16,
+                      "hi": 18
+                    },
+                    "marginKwh": 0.3,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 165,
+                      "garage": "west",
+                      "lastPresenceAt": 165,
+                      "lastLeaveAt": 193
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": true,
+                  "detail": {
+                    "witness": {
+                      "at": 165,
+                      "lift": "ready",
+                      "driver": "D8"
+                    }
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 151,
+                    "energyInterval": {
+                      "lo": 20,
+                      "hi": 21
+                    },
+                    "provableKwh": 20,
+                    "requiredKwh": {
+                      "lo": 16,
+                      "hi": 18
+                    },
+                    "marginKwh": 2,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match",
+                "lift-capability",
+                "lift-witness",
+                "energy-sufficiency"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": null,
+                      "garage": "east",
+                      "lastPresenceAt": null,
+                      "lastLeaveAt": null
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "west",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": false,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": false,
+                  "detail": {
+                    "snapshotAt": null,
+                    "energyInterval": null,
+                    "provableKwh": null,
+                    "requiredKwh": {
+                      "lo": 15,
+                      "hi": 17
+                    },
+                    "marginKwh": null,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": {
+          "id": "DLV-T7",
+          "kind": "trip-delivery",
+          "title": "班次交付凭据",
+          "tripId": "T7",
+          "busId": "B2",
+          "busModel": {
+            "lift": true,
+            "places": 6,
+            "garage": "west"
+          },
+          "driverId": "D8",
+          "departedAt": 193,
+          "window": {
+            "earliest": 182,
+            "latest": 209
+          },
+          "routeKWh": [
+            11,
+            13
+          ],
+          "reserveKWh": 5,
+          "energyEvidence": {
+            "at": 151,
+            "epoch": "g7",
+            "interval": {
+              "lo": 20,
+              "hi": 21
+            },
+            "provableKwh": 20
+          },
+          "requiredKwh": {
+            "lo": 16,
+            "hi": 18
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true
+            },
+            {
+              "code": "assignment",
+              "ok": true
+            },
+            {
+              "code": "in-garage",
+              "ok": true
+            },
+            {
+              "code": "garage-match",
+              "ok": true
+            },
+            {
+              "code": "lift-capability",
+              "ok": true
+            },
+            {
+              "code": "lift-witness",
+              "ok": true
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true
+            }
+          ],
+          "source": "device-dispatch",
+          "issuedAt": 193,
+          "issuedBy": "yard-west"
+        },
+        "carbonReceipt": {
+          "id": "CRB-T7",
+          "kind": "carbon-account",
+          "title": "碳账户核销凭据",
+          "tripId": "T7",
+          "busId": "B2",
+          "driverId": "D8",
+          "issuedAt": 193,
+          "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+          "pv": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "grid": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "adjustmentVouchers": [],
+          "underRecorded": false,
+          "overRecordedCorrected": false,
+          "skippedSessions": []
+        }
+      },
+      {
+        "tripId": "T8",
+        "trip": {
+          "from": "west",
+          "earliest": 212,
+          "latest": 243,
+          "minSeats": 6,
+          "lift": true,
+          "routeKWh": [
+            9,
+            11
+          ],
+          "gridAllowed": true,
+          "id": "T8"
+        },
+        "at": 195,
+        "status": "defined",
+        "evaluation": {
+          "tripId": "T8",
+          "trip": {
+            "from": "west",
+            "earliest": 212,
+            "latest": 243,
+            "minSeats": 6,
+            "lift": true,
+            "routeKWh": [
+              9,
+              11
+            ],
+            "gridAllowed": true,
+            "id": "T8"
+          },
+          "at": 195,
+          "phase": "plan",
+          "assignment": null,
+          "ok": false,
+          "blockers": [
+            "assignment"
+          ],
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 195,
+                "earliest": 212,
+                "latest": 243,
+                "state": "before-earliest",
+                "phase": "plan"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": false,
+              "detail": {
+                "reason": "no-assignment"
+              }
+            }
+          ]
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "lift-witness"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": true,
+                  "detail": {
+                    "presence": {
+                      "inGarage": true,
+                      "sinceAt": 77,
+                      "garage": "west",
+                      "lastPresenceAt": 77,
+                      "lastLeaveAt": null
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 179,
+                    "energyInterval": {
+                      "lo": 18.3,
+                      "hi": 19
+                    },
+                    "provableKwh": 18.3,
+                    "requiredKwh": {
+                      "lo": 14,
+                      "hi": 16
+                    },
+                    "marginKwh": 2.3,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "lift-witness"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 165,
+                      "garage": "west",
+                      "lastPresenceAt": 165,
+                      "lastLeaveAt": 193
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 151,
+                    "energyInterval": {
+                      "lo": 20,
+                      "hi": 21
+                    },
+                    "provableKwh": 20,
+                    "requiredKwh": {
+                      "lo": 14,
+                      "hi": 16
+                    },
+                    "marginKwh": 4,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match",
+                "lift-capability",
+                "lift-witness",
+                "energy-sufficiency"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": null,
+                      "garage": "east",
+                      "lastPresenceAt": null,
+                      "lastLeaveAt": null
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "west",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": false,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": false,
+                  "detail": {
+                    "snapshotAt": null,
+                    "energyInterval": null,
+                    "provableKwh": null,
+                    "requiredKwh": {
+                      "lo": 13,
+                      "hi": 15
+                    },
+                    "marginKwh": null,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": null,
+        "carbonReceipt": null
+      }
+    ],
+    "buses": [
+      {
+        "busId": "B1",
+        "model": {
+          "garage": "west",
+          "lift": true,
+          "places": 10,
+          "reserveKWh": 5,
+          "id": "B1"
+        },
+        "at": 195,
+        "presence": {
+          "inGarage": true,
+          "sinceAt": 77,
+          "garage": "west",
+          "lastPresenceAt": 77,
+          "lastLeaveAt": null
+        },
+        "latestEnergy": {
+          "at": 179,
+          "epoch": "e9",
+          "interval": {
+            "lo": 18.3,
+            "hi": 19
+          }
+        },
+        "reserveKWh": 5,
+        "remainingRouteRangeKwh": {
+          "lo": 13.3,
+          "hi": 14
+        },
+        "compatibleTrips": [
+          "T7",
+          "T8"
+        ],
+        "sessions": [
+          {
+            "generationId": "GW1/cp9/b4/B1",
+            "portId": "GW1",
+            "gunKey": "cp9",
+            "epoch": "b4",
+            "connectedAt": 98,
+            "disconnectedAt": 184,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "reconciliationStatus": "corroborated",
+            "gunInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "pv": [
+              {
+                "sourceId": "s7r",
+                "interval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                },
+                "replacement": {
+                  "replacedId": "s7",
+                  "replacementId": "s7r",
+                  "deltaInterval": {
+                    "lo": -0.9,
+                    "hi": -0.9
+                  },
+                  "direction": "correction-down"
+                }
+              }
+            ],
+            "grid": [],
+            "chunks": [
+              {
+                "id": "GW1/cp9/B1/99-110",
+                "from": 99,
+                "to": 110,
+                "interval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                },
+                "powerKw": {
+                  "lo": 6.545,
+                  "hi": 8.182
+                },
+                "powerWithinPort": true
+              }
+            ]
+          }
+        ],
+        "shifts": [],
+        "driverHandovers": [],
+        "receipts": []
+      },
+      {
+        "busId": "B2",
+        "model": {
+          "garage": "west",
+          "lift": true,
+          "places": 6,
+          "reserveKWh": 5,
+          "id": "B2"
+        },
+        "at": 195,
+        "presence": {
+          "inGarage": false,
+          "sinceAt": 165,
+          "garage": "west",
+          "lastPresenceAt": 165,
+          "lastLeaveAt": 193
+        },
+        "latestEnergy": {
+          "at": 151,
+          "epoch": "g7",
+          "interval": {
+            "lo": 20,
+            "hi": 21
+          }
+        },
+        "reserveKWh": 5,
+        "remainingRouteRangeKwh": {
+          "lo": 15,
+          "hi": 16
+        },
+        "compatibleTrips": [
+          "T7",
+          "T8"
+        ],
+        "sessions": [
+          {
+            "generationId": "GW1/cp6/b2/B2",
+            "portId": "GW1",
+            "gunKey": "cp6",
+            "epoch": "b2",
+            "connectedAt": 61,
+            "disconnectedAt": null,
+            "evidenceStatus": "staleReplay",
+            "effectiveInterval": null,
+            "reconciliationStatus": "no-energy",
+            "gunInterval": null,
+            "pv": [],
+            "grid": [],
+            "chunks": []
+          }
+        ],
+        "shifts": [
+          {
+            "tripId": "T7",
+            "role": "dispatched-device",
+            "driver": "D8",
+            "departedAt": 193,
+            "reader": "yard-west"
+          },
+          {
+            "tripId": "T7",
+            "role": "delivered",
+            "driver": "D8",
+            "departedAt": 193,
+            "source": "device-dispatch"
+          }
+        ],
+        "driverHandovers": [],
+        "receipts": [
+          {
+            "id": "DLV-T7",
+            "kind": "trip-delivery",
+            "tripId": "T7",
+            "issuedAt": 193
+          },
+          {
+            "id": "CRB-T7",
+            "kind": "carbon-account",
+            "tripId": "T7",
+            "issuedAt": 193
+          }
+        ]
+      },
+      {
+        "busId": "B3",
+        "model": {
+          "garage": "east",
+          "lift": false,
+          "places": 12,
+          "reserveKWh": 4,
+          "id": "B3"
+        },
+        "at": 195,
+        "presence": {
+          "inGarage": false,
+          "sinceAt": null,
+          "garage": "east",
+          "lastPresenceAt": null,
+          "lastLeaveAt": null
+        },
+        "latestEnergy": null,
+        "reserveKWh": 4,
+        "remainingRouteRangeKwh": null,
+        "compatibleTrips": [],
+        "sessions": [],
+        "shifts": [],
+        "driverHandovers": [],
+        "receipts": []
+      }
+    ],
+    "ports": [
+      {
+        "portId": "GW1",
+        "port": {
+          "maxKw": 28,
+          "requiresLiftBay": true
+        },
+        "garage": "west",
+        "facility": {
+          "portId": "GW1",
+          "available": true
+        },
+        "at": 195,
+        "activeGenerations": [],
+        "history": [
+          {
+            "generationId": "GW1/cp6/b2/B2",
+            "bus": "B2",
+            "gunKey": "cp6",
+            "connectedAt": 61,
+            "disconnectedAt": null,
+            "evidenceStatus": "staleReplay",
+            "effectiveInterval": null,
+            "reconciliationStatus": "no-energy"
+          },
+          {
+            "generationId": "GW1/cp9/b4/B1",
+            "bus": "B1",
+            "gunKey": "cp9",
+            "connectedAt": 98,
+            "disconnectedAt": 184,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "reconciliationStatus": "corroborated"
+          }
+        ]
+      },
+      {
+        "portId": "GW2",
+        "port": {
+          "maxKw": 24,
+          "requiresLiftBay": false
+        },
+        "garage": "west",
+        "facility": {
+          "portId": "GW2",
+          "available": true
+        },
+        "at": 195,
+        "activeGenerations": [],
+        "history": []
+      },
+      {
+        "portId": "GE1",
+        "port": {
+          "maxKw": 22,
+          "requiresLiftBay": false
+        },
+        "garage": "east",
+        "facility": {
+          "portId": "GE1",
+          "available": true
+        },
+        "at": 195,
+        "activeGenerations": [],
+        "history": []
+      }
+    ],
+    "sessions": [
+      {
+        "generationId": "GW1/cp6/b2/B2",
+        "portId": "GW1",
+        "gunKey": "cp6",
+        "bus": "B2",
+        "epoch": "b2",
+        "connectedAt": 61,
+        "disconnectedAt": null,
+        "firstReceivedAt": 143,
+        "lastReceivedAt": 143,
+        "evidenceStatus": "staleReplay",
+        "staleReplay": true,
+        "reconciliationStatus": "no-energy",
+        "effectiveInterval": null,
+        "gunInterval": null,
+        "notes": [],
+        "chunks": [],
+        "pvLines": [],
+        "gridLines": [],
+        "classificationReasons": [
+          "late-replay-of-older-generation",
+          "no-correlated-energy-feedback"
+        ]
+      },
+      {
+        "generationId": "GW1/cp9/b4/B1",
+        "portId": "GW1",
+        "gunKey": "cp9",
+        "bus": "B1",
+        "epoch": "b4",
+        "connectedAt": 98,
+        "disconnectedAt": 184,
+        "firstReceivedAt": 99,
+        "lastReceivedAt": 185,
+        "evidenceStatus": "closed",
+        "staleReplay": false,
+        "reconciliationStatus": "corroborated",
+        "effectiveInterval": {
+          "lo": 1.2,
+          "hi": 1.5
+        },
+        "gunInterval": {
+          "lo": 1.2,
+          "hi": 1.5
+        },
+        "notes": [],
+        "chunks": [
+          {
+            "id": "GW1/cp9/B1/99-110",
+            "from": 99,
+            "to": 110,
+            "interval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "powerKw": {
+              "lo": 6.545,
+              "hi": 8.182
+            },
+            "portMaxKw": 28,
+            "powerWithinPort": true
+          }
+        ],
+        "pvLines": [
+          {
+            "sourceId": "s7r",
+            "device": "PV-west",
+            "component": "pv",
+            "garage": "west",
+            "from": 99,
+            "to": 110,
+            "sourceInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "attributedInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "segments": [
+              {
+                "chunkId": "GW1/cp9/B1/99-110",
+                "overlapMinutes": 11,
+                "interval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                }
+              }
+            ],
+            "replacement": {
+              "replacedId": "s7",
+              "replacementId": "s7r",
+              "deltaInterval": {
+                "lo": -0.9,
+                "hi": -0.9
+              },
+              "direction": "correction-down"
+            }
+          }
+        ],
+        "gridLines": [],
+        "classificationReasons": []
+      }
+    ],
+    "sources": {
+      "effective": [
+        {
+          "id": "s7r",
+          "replaces": "s7",
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 99,
+          "to": 110,
+          "interval": {
+            "lo": 0.2,
+            "hi": 0.6
+          },
+          "seq": 7
+        },
+        {
+          "id": "s8",
+          "replaces": null,
+          "device": "GRID-west",
+          "garage": "west",
+          "component": "grid",
+          "from": 110,
+          "to": 165,
+          "interval": {
+            "lo": 2.5,
+            "hi": 3.1
+          },
+          "seq": 11
+        }
+      ],
+      "superseded": [
+        {
+          "id": "s7",
+          "replaces": null,
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 99,
+          "to": 110,
+          "interval": {
+            "lo": 1.1,
+            "hi": 1.5
+          },
+          "seq": 5,
+          "replacedBy": "s7r"
+        }
+      ]
+    },
+    "powerDecisions": [],
+    "handovers": [],
+    "receipts": [
+      {
+        "id": "DLV-T7",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T7",
+        "busId": "B2",
+        "busModel": {
+          "lift": true,
+          "places": 6,
+          "garage": "west"
+        },
+        "driverId": "D8",
+        "departedAt": 193,
+        "window": {
+          "earliest": 182,
+          "latest": 209
+        },
+        "routeKWh": [
+          11,
+          13
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 151,
+          "epoch": "g7",
+          "interval": {
+            "lo": 20,
+            "hi": 21
+          },
+          "provableKwh": 20
+        },
+        "requiredKwh": {
+          "lo": 16,
+          "hi": 18
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "device-dispatch",
+        "issuedAt": 193,
+        "issuedBy": "yard-west"
+      },
+      {
+        "id": "CRB-T7",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T7",
+        "busId": "B2",
+        "driverId": "D8",
+        "issuedAt": 193,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T8",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T8",
+        "busId": "B1",
+        "busModel": {
+          "lift": true,
+          "places": 10,
+          "garage": "west"
+        },
+        "driverId": "D7",
+        "departedAt": 212,
+        "window": {
+          "earliest": 212,
+          "latest": 243
+        },
+        "routeKWh": [
+          9,
+          11
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 205,
+          "epoch": "e9",
+          "interval": {
+            "lo": 20.7,
+            "hi": 21.2
+          },
+          "provableKwh": 20.7
+        },
+        "requiredKwh": {
+          "lo": 14,
+          "hi": 16
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 212,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T8",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T8",
+        "busId": "B1",
+        "driverId": "D7",
+        "issuedAt": 212,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 0.8,
+            "hi": 1.5
+          },
+          "lines": [
+            {
+              "sourceId": "s7r",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b4/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 99,
+                "to": 110
+              },
+              "sourceInterval": {
+                "lo": 0.2,
+                "hi": 0.6
+              },
+              "attributedInterval": {
+                "lo": 0.2,
+                "hi": 0.6
+              },
+              "replacement": {
+                "replacedId": "s7",
+                "replacementId": "s7r",
+                "deltaInterval": {
+                  "lo": -0.9,
+                  "hi": -0.9
+                },
+                "direction": "correction-down"
+              }
+            },
+            {
+              "sourceId": "s10r",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b5/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 199,
+                "to": 205
+              },
+              "sourceInterval": {
+                "lo": 0.6,
+                "hi": 0.9
+              },
+              "attributedInterval": {
+                "lo": 0.6,
+                "hi": 0.9
+              },
+              "replacement": {
+                "replacedId": "s10",
+                "replacementId": "s10r",
+                "deltaInterval": {
+                  "lo": -1.4,
+                  "hi": -1.4
+                },
+                "direction": "correction-down"
+              }
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 1.6,
+            "hi": 1.9
+          },
+          "lines": [
+            {
+              "sourceId": "s11",
+              "device": "GRID-west",
+              "generationId": "GW1/cp9/b5/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 199,
+                "to": 205
+              },
+              "sourceInterval": {
+                "lo": 1.6,
+                "hi": 1.9
+              },
+              "attributedInterval": {
+                "lo": 1.6,
+                "hi": 1.9
+              }
+            }
+          ]
+        },
+        "adjustmentVouchers": [
+          {
+            "kind": "carbon-source-correction",
+            "voucherId": "CRJ-s7r",
+            "replacedId": "s7",
+            "replacementId": "s7r",
+            "deltaInterval": {
+              "lo": -0.9,
+              "hi": -0.9
+            },
+            "direction": "correction-down",
+            "tripId": "T8",
+            "busId": "B1"
+          },
+          {
+            "kind": "carbon-source-correction",
+            "voucherId": "CRJ-s10r",
+            "replacedId": "s10",
+            "replacementId": "s10r",
+            "deltaInterval": {
+              "lo": -1.4,
+              "hi": -1.4
+            },
+            "direction": "correction-down",
+            "tripId": "T8",
+            "busId": "B1"
+          }
+        ],
+        "underRecorded": false,
+        "overRecordedCorrected": true,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T9",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T9",
+        "busId": "B2",
+        "busModel": {
+          "lift": true,
+          "places": 6,
+          "garage": "west"
+        },
+        "driverId": "D8",
+        "departedAt": 238,
+        "window": {
+          "earliest": 225,
+          "latest": 265
+        },
+        "routeKWh": [
+          10,
+          12
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 232,
+          "epoch": "g7",
+          "interval": {
+            "lo": 26.5,
+            "hi": 27.2
+          },
+          "provableKwh": 26.5
+        },
+        "requiredKwh": {
+          "lo": 15,
+          "hi": 17
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 238,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T9",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T9",
+        "busId": "B2",
+        "driverId": "D8",
+        "issuedAt": 238,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 1.2,
+            "hi": 1.5
+          },
+          "lines": [
+            {
+              "sourceId": "s12",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b6/B2",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 226,
+                "to": 232
+              },
+              "sourceInterval": {
+                "lo": 1.2,
+                "hi": 1.5
+              },
+              "attributedInterval": {
+                "lo": 1.2,
+                "hi": 1.5
+              },
+              "replacement": null
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T10",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T10",
+        "busId": "B3",
+        "busModel": {
+          "lift": false,
+          "places": 12,
+          "garage": "east"
+        },
+        "driverId": "D9",
+        "departedAt": 292,
+        "window": {
+          "earliest": 290,
+          "latest": 330
+        },
+        "routeKWh": [
+          7,
+          9
+        ],
+        "reserveKWh": 4,
+        "energyEvidence": {
+          "at": 284,
+          "epoch": "h1",
+          "interval": {
+            "lo": 14.2,
+            "hi": 15
+          },
+          "provableKwh": 14.2
+        },
+        "requiredKwh": {
+          "lo": 11,
+          "hi": 13
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 292,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T10",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T10",
+        "busId": "B3",
+        "driverId": "D9",
+        "issuedAt": 292,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 1.5,
+            "hi": 1.8
+          },
+          "lines": [
+            {
+              "sourceId": "s20",
+              "device": "PV-east",
+              "generationId": "GE1/cp11/b7/B3",
+              "gunKey": "cp11",
+              "portId": "GE1",
+              "time": {
+                "from": 278,
+                "to": 284
+              },
+              "sourceInterval": {
+                "lo": 1.5,
+                "hi": 1.8
+              },
+              "attributedInterval": {
+                "lo": 1.5,
+                "hi": 1.8
+              },
+              "replacement": null
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      }
+    ],
+    "actions": [
+      {
+        "kind": "attribute-session",
+        "tripId": "T8",
+        "generationId": "GW1/cp9/b4/B1",
+        "at": 196,
+        "by": "值班员"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "assignedAt": 196,
+        "by": "值班员"
+      },
+      {
+        "kind": "power-switch",
+        "id": "PSW-T8-3",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "at": 211,
+        "target": "grid",
+        "sourceId": "s10r",
+        "reason": "光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐",
+        "by": "值班员",
+        "status": "decided"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "at": 212,
+        "by": "值班员"
+      },
+      {
+        "kind": "add-trip",
+        "at": 212,
+        "tripId": "T9"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T9",
+        "bus": "B2",
+        "driver": "D8",
+        "assignedAt": 225,
+        "by": "值班员"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T9",
+        "bus": "B2",
+        "driver": "D8",
+        "at": 238,
+        "by": "值班员"
+      },
+      {
+        "kind": "add-trip",
+        "at": 270,
+        "tripId": "T10"
+      },
+      {
+        "kind": "attribute-session",
+        "tripId": "T10",
+        "generationId": "GE1/cp11/b7/B3",
+        "at": 289,
+        "by": "值班员"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T10",
+        "bus": "B3",
+        "driver": "D9",
+        "assignedAt": 289,
+        "by": "值班员"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T10",
+        "bus": "B3",
+        "driver": "D9",
+        "at": 292,
+        "by": "值班员"
+      }
+    ]
+  },
+  "finalReport": {
+    "title": "校车接驳值班服务报告",
+    "asOf": 292,
+    "generatedAt": 292,
+    "inputs": {
+      "buses": 3,
+      "garages": 2,
+      "ports": 3,
+      "trips": 4,
+      "frames": 37
+    },
+    "notices": [
+      {
+        "code": "gateway-offline",
+        "message": "车载网关 B1 于 126 分钟失联，补报回执需按代次核对",
+        "details": {
+          "bus": "B1",
+          "at": 126,
+          "seq": 6
+        },
+        "at": 127
+      },
+      {
+        "code": "source-replacement",
+        "message": "来源 s7r 替换 s7（99-110），旧记录不重复计量",
+        "details": {
+          "sourceId": "s7r",
+          "replaces": "s7",
+          "interval": {
+            "lo": 0.2,
+            "hi": 0.6
+          },
+          "seq": 7
+        },
+        "at": 138
+      },
+      {
+        "code": "source-replacement",
+        "message": "来源 s10r 替换 s10（199-205），旧记录不重复计量",
+        "details": {
+          "sourceId": "s10r",
+          "replaces": "s10",
+          "interval": {
+            "lo": 0.6,
+            "hi": 0.9
+          },
+          "seq": 20
+        },
+        "at": 209
+      },
+      {
+        "code": "power-source-switched",
+        "message": "班次 T8（B1）于 211 分钟换用 grid 电源：光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐",
+        "details": {
+          "id": "PSW-T8-3",
+          "tripId": "T8",
+          "bus": "B1",
+          "driver": "D7",
+          "at": 211,
+          "target": "grid",
+          "sourceId": "s10r",
+          "reason": "光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐",
+          "by": "值班员",
+          "status": "decided"
+        },
+        "at": 211
+      },
+      {
+        "code": "plate-only-read",
+        "message": "读头 yard-west 只报告车牌 B2，司机交接需另行核对",
+        "details": {
+          "bus": "B2",
+          "at": 219,
+          "seq": 23
+        },
+        "at": 220
+      },
+      {
+        "code": "stale-bind-replay",
+        "message": "迟到重送的旧插枪回执 GW1/cp6/b2/B2（观察 61，收件 143）无对应电量/车载反馈，已排除出当前占用与计量",
+        "details": {
+          "generationId": "GW1/cp6/b2/B2",
+          "reasons": [
+            "late-replay-of-older-generation",
+            "no-correlated-energy-feedback"
+          ]
+        }
+      },
+      {
+        "code": "source-superseded",
+        "message": "来源 s7 已被 s7r 替换，计量时排除旧记录",
+        "details": {
+          "sourceId": "s7",
+          "replacedBy": "s7r"
+        }
+      },
+      {
+        "code": "source-superseded",
+        "message": "来源 s10 已被 s10r 替换，计量时排除旧记录",
+        "details": {
+          "sourceId": "s10",
+          "replacedBy": "s10r"
+        }
+      }
+    ],
+    "trips": [
+      {
+        "tripId": "T7",
+        "trip": {
+          "from": "west",
+          "earliest": 182,
+          "latest": 209,
+          "minSeats": 5,
+          "lift": true,
+          "routeKWh": [
+            11,
+            13
+          ],
+          "gridAllowed": true,
+          "id": "T7"
+        },
+        "at": 292,
+        "status": "delivered",
+        "evaluation": {
+          "tripId": "T7",
+          "trip": {
+            "from": "west",
+            "earliest": 182,
+            "latest": 209,
+            "minSeats": 5,
+            "lift": true,
+            "routeKWh": [
+              11,
+              13
+            ],
+            "gridAllowed": true,
+            "id": "T7"
+          },
+          "at": 193,
+          "phase": "dispatch",
+          "assignment": {
+            "tripId": "T7",
+            "bus": "B2",
+            "driver": "D8",
+            "assignedAt": 165,
+            "source": "witness",
+            "by": "yard-west"
+          },
+          "bus": {
+            "id": "B2",
+            "lift": true,
+            "places": 6,
+            "reserveKWh": 5,
+            "garage": "west"
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 193,
+                "earliest": 182,
+                "latest": 209,
+                "state": "in-window",
+                "phase": "dispatch"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": true,
+              "detail": {
+                "assignment": {
+                  "tripId": "T7",
+                  "bus": "B2",
+                  "driver": "D8",
+                  "assignedAt": 165,
+                  "source": "witness",
+                  "by": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "in-garage",
+              "ok": true,
+              "detail": {
+                "inGarage": true,
+                "sinceAt": 165,
+                "garage": "west",
+                "lastPresenceAt": 165,
+                "lastLeaveAt": null
+              }
+            },
+            {
+              "code": "garage-match",
+              "ok": true,
+              "detail": {
+                "busGarage": "west",
+                "tripFrom": "west",
+                "presenceGarage": "west"
+              }
+            },
+            {
+              "code": "lift-capability",
+              "ok": true,
+              "detail": {
+                "busLift": true,
+                "tripLift": true
+              }
+            },
+            {
+              "code": "lift-witness",
+              "ok": true,
+              "detail": {
+                "witness": {
+                  "at": 165,
+                  "lift": "ready",
+                  "driver": "D8",
+                  "reader": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true,
+              "detail": {
+                "places": 6,
+                "observedAvailable": 6,
+                "minSeats": 5
+              }
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true,
+              "detail": {
+                "driver": "D8",
+                "source": "witness"
+              }
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true,
+              "detail": {
+                "latestAttestation": {
+                  "driver": "D8",
+                  "at": 193
+                }
+              }
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true,
+              "detail": {
+                "snapshotAt": 151,
+                "energyInterval": {
+                  "lo": 20,
+                  "hi": 21
+                },
+                "provableKwh": 20,
+                "requiredKwh": {
+                  "lo": 16,
+                  "hi": 18
+                },
+                "marginKwh": 2,
+                "routeInterval": [
+                  11,
+                  13
+                ],
+                "reserveKWh": 5
+              }
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true,
+              "detail": {
+                "overlaps": []
+              }
+            }
+          ],
+          "blockers": [],
+          "ok": true
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "lift-witness"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 197,
+                      "garage": "west",
+                      "lastPresenceAt": 197,
+                      "lastLeaveAt": 212
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 205,
+                    "energyInterval": {
+                      "lo": 20.7,
+                      "hi": 21.2
+                    },
+                    "provableKwh": 20.7,
+                    "requiredKwh": {
+                      "lo": 16,
+                      "hi": 18
+                    },
+                    "marginKwh": 2.7,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 224,
+                      "garage": "west",
+                      "lastPresenceAt": 224,
+                      "lastLeaveAt": 238
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": true,
+                  "detail": {
+                    "witness": {
+                      "at": 165,
+                      "lift": "ready",
+                      "driver": "D8"
+                    }
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 232,
+                    "energyInterval": {
+                      "lo": 26.5,
+                      "hi": 27.2
+                    },
+                    "provableKwh": 26.5,
+                    "requiredKwh": {
+                      "lo": 16,
+                      "hi": 18
+                    },
+                    "marginKwh": 8.5,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match",
+                "lift-capability",
+                "lift-witness",
+                "energy-sufficiency"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 275,
+                      "garage": "east",
+                      "lastPresenceAt": 275,
+                      "lastLeaveAt": 292
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "west",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": false,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 5
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": false,
+                  "detail": {
+                    "snapshotAt": 284,
+                    "energyInterval": {
+                      "lo": 14.2,
+                      "hi": 15
+                    },
+                    "provableKwh": 14.2,
+                    "requiredKwh": {
+                      "lo": 15,
+                      "hi": 17
+                    },
+                    "marginKwh": -2.8,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": {
+          "id": "DLV-T7",
+          "kind": "trip-delivery",
+          "title": "班次交付凭据",
+          "tripId": "T7",
+          "busId": "B2",
+          "busModel": {
+            "lift": true,
+            "places": 6,
+            "garage": "west"
+          },
+          "driverId": "D8",
+          "departedAt": 193,
+          "window": {
+            "earliest": 182,
+            "latest": 209
+          },
+          "routeKWh": [
+            11,
+            13
+          ],
+          "reserveKWh": 5,
+          "energyEvidence": {
+            "at": 151,
+            "epoch": "g7",
+            "interval": {
+              "lo": 20,
+              "hi": 21
+            },
+            "provableKwh": 20
+          },
+          "requiredKwh": {
+            "lo": 16,
+            "hi": 18
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true
+            },
+            {
+              "code": "assignment",
+              "ok": true
+            },
+            {
+              "code": "in-garage",
+              "ok": true
+            },
+            {
+              "code": "garage-match",
+              "ok": true
+            },
+            {
+              "code": "lift-capability",
+              "ok": true
+            },
+            {
+              "code": "lift-witness",
+              "ok": true
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true
+            }
+          ],
+          "source": "device-dispatch",
+          "issuedAt": 193,
+          "issuedBy": "yard-west"
+        },
+        "carbonReceipt": {
+          "id": "CRB-T7",
+          "kind": "carbon-account",
+          "title": "碳账户核销凭据",
+          "tripId": "T7",
+          "busId": "B2",
+          "driverId": "D8",
+          "issuedAt": 193,
+          "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+          "pv": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "grid": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "adjustmentVouchers": [],
+          "underRecorded": false,
+          "overRecordedCorrected": false,
+          "skippedSessions": []
+        }
+      },
+      {
+        "tripId": "T8",
+        "trip": {
+          "from": "west",
+          "earliest": 212,
+          "latest": 243,
+          "minSeats": 6,
+          "lift": true,
+          "routeKWh": [
+            9,
+            11
+          ],
+          "gridAllowed": true,
+          "id": "T8"
+        },
+        "at": 292,
+        "status": "delivered",
+        "evaluation": {
+          "tripId": "T8",
+          "trip": {
+            "from": "west",
+            "earliest": 212,
+            "latest": 243,
+            "minSeats": 6,
+            "lift": true,
+            "routeKWh": [
+              9,
+              11
+            ],
+            "gridAllowed": true,
+            "id": "T8"
+          },
+          "at": 212,
+          "phase": "dispatch",
+          "assignment": {
+            "tripId": "T8",
+            "bus": "B1",
+            "driver": "D7",
+            "assignedAt": 196,
+            "by": "值班员",
+            "source": "assignment"
+          },
+          "bus": {
+            "id": "B1",
+            "lift": true,
+            "places": 10,
+            "reserveKWh": 5,
+            "garage": "west"
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 212,
+                "earliest": 212,
+                "latest": 243,
+                "state": "in-window",
+                "phase": "dispatch"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": true,
+              "detail": {
+                "assignment": {
+                  "tripId": "T8",
+                  "bus": "B1",
+                  "driver": "D7",
+                  "assignedAt": 196,
+                  "by": "值班员",
+                  "source": "assignment"
+                }
+              }
+            },
+            {
+              "code": "in-garage",
+              "ok": true,
+              "detail": {
+                "inGarage": true,
+                "sinceAt": 197,
+                "garage": "west",
+                "lastPresenceAt": 197,
+                "lastLeaveAt": null
+              }
+            },
+            {
+              "code": "garage-match",
+              "ok": true,
+              "detail": {
+                "busGarage": "west",
+                "tripFrom": "west",
+                "presenceGarage": "west"
+              }
+            },
+            {
+              "code": "lift-capability",
+              "ok": true,
+              "detail": {
+                "busLift": true,
+                "tripLift": true
+              }
+            },
+            {
+              "code": "lift-witness",
+              "ok": true,
+              "detail": {
+                "witness": {
+                  "at": 197,
+                  "lift": "ready",
+                  "driver": "D7",
+                  "reader": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true,
+              "detail": {
+                "places": 10,
+                "observedAvailable": 10,
+                "minSeats": 6
+              }
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true,
+              "detail": {
+                "driver": "D7",
+                "source": "assignment"
+              }
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true,
+              "detail": {
+                "latestAttestation": {
+                  "driver": "D7",
+                  "at": 197
+                }
+              }
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true,
+              "detail": {
+                "snapshotAt": 205,
+                "energyInterval": {
+                  "lo": 20.7,
+                  "hi": 21.2
+                },
+                "provableKwh": 20.7,
+                "requiredKwh": {
+                  "lo": 14,
+                  "hi": 16
+                },
+                "marginKwh": 4.7,
+                "routeInterval": [
+                  9,
+                  11
+                ],
+                "reserveKWh": 5
+              }
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true,
+              "detail": {
+                "overlaps": []
+              }
+            }
+          ],
+          "blockers": [],
+          "ok": true
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "in-garage"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 197,
+                      "garage": "west",
+                      "lastPresenceAt": 197,
+                      "lastLeaveAt": 212
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": true,
+                  "detail": {
+                    "witness": {
+                      "at": 197,
+                      "lift": "ready",
+                      "driver": "D7"
+                    }
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 205,
+                    "energyInterval": {
+                      "lo": 20.7,
+                      "hi": 21.2
+                    },
+                    "provableKwh": 20.7,
+                    "requiredKwh": {
+                      "lo": 14,
+                      "hi": 16
+                    },
+                    "marginKwh": 4.7,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "lift-witness",
+                "occupancy-window"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 224,
+                      "garage": "west",
+                      "lastPresenceAt": 224,
+                      "lastLeaveAt": 238
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 232,
+                    "energyInterval": {
+                      "lo": 26.5,
+                      "hi": 27.2
+                    },
+                    "provableKwh": 26.5,
+                    "requiredKwh": {
+                      "lo": 14,
+                      "hi": 16
+                    },
+                    "marginKwh": 10.5,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": false,
+                  "detail": {
+                    "overlaps": [
+                      {
+                        "tripId": "T9",
+                        "from": 225,
+                        "to": 265,
+                        "status": "accepted",
+                        "at": 225
+                      },
+                      {
+                        "tripId": "T9",
+                        "from": 225,
+                        "to": 265,
+                        "status": "delivered",
+                        "at": 238
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match",
+                "lift-capability",
+                "lift-witness",
+                "energy-sufficiency"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 275,
+                      "garage": "east",
+                      "lastPresenceAt": 275,
+                      "lastLeaveAt": 292
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "west",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": false,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": false,
+                  "detail": {
+                    "snapshotAt": 284,
+                    "energyInterval": {
+                      "lo": 14.2,
+                      "hi": 15
+                    },
+                    "provableKwh": 14.2,
+                    "requiredKwh": {
+                      "lo": 13,
+                      "hi": 15
+                    },
+                    "marginKwh": -0.8,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": {
+          "id": "DLV-T8",
+          "kind": "trip-delivery",
+          "title": "班次交付凭据",
+          "tripId": "T8",
+          "busId": "B1",
+          "busModel": {
+            "lift": true,
+            "places": 10,
+            "garage": "west"
+          },
+          "driverId": "D7",
+          "departedAt": 212,
+          "window": {
+            "earliest": 212,
+            "latest": 243
+          },
+          "routeKWh": [
+            9,
+            11
+          ],
+          "reserveKWh": 5,
+          "energyEvidence": {
+            "at": 205,
+            "epoch": "e9",
+            "interval": {
+              "lo": 20.7,
+              "hi": 21.2
+            },
+            "provableKwh": 20.7
+          },
+          "requiredKwh": {
+            "lo": 14,
+            "hi": 16
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true
+            },
+            {
+              "code": "assignment",
+              "ok": true
+            },
+            {
+              "code": "in-garage",
+              "ok": true
+            },
+            {
+              "code": "garage-match",
+              "ok": true
+            },
+            {
+              "code": "lift-capability",
+              "ok": true
+            },
+            {
+              "code": "lift-witness",
+              "ok": true
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true
+            }
+          ],
+          "source": "operator-dispatch",
+          "issuedAt": 212,
+          "issuedBy": "值班员"
+        },
+        "carbonReceipt": {
+          "id": "CRB-T8",
+          "kind": "carbon-account",
+          "title": "碳账户核销凭据",
+          "tripId": "T8",
+          "busId": "B1",
+          "driverId": "D7",
+          "issuedAt": 212,
+          "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+          "pv": {
+            "interval": {
+              "lo": 0.8,
+              "hi": 1.5
+            },
+            "lines": [
+              {
+                "sourceId": "s7r",
+                "device": "PV-west",
+                "generationId": "GW1/cp9/b4/B1",
+                "gunKey": "cp9",
+                "portId": "GW1",
+                "time": {
+                  "from": 99,
+                  "to": 110
+                },
+                "sourceInterval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                },
+                "attributedInterval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                },
+                "replacement": {
+                  "replacedId": "s7",
+                  "replacementId": "s7r",
+                  "deltaInterval": {
+                    "lo": -0.9,
+                    "hi": -0.9
+                  },
+                  "direction": "correction-down"
+                }
+              },
+              {
+                "sourceId": "s10r",
+                "device": "PV-west",
+                "generationId": "GW1/cp9/b5/B1",
+                "gunKey": "cp9",
+                "portId": "GW1",
+                "time": {
+                  "from": 199,
+                  "to": 205
+                },
+                "sourceInterval": {
+                  "lo": 0.6,
+                  "hi": 0.9
+                },
+                "attributedInterval": {
+                  "lo": 0.6,
+                  "hi": 0.9
+                },
+                "replacement": {
+                  "replacedId": "s10",
+                  "replacementId": "s10r",
+                  "deltaInterval": {
+                    "lo": -1.4,
+                    "hi": -1.4
+                  },
+                  "direction": "correction-down"
+                }
+              }
+            ]
+          },
+          "grid": {
+            "interval": {
+              "lo": 1.6,
+              "hi": 1.9
+            },
+            "lines": [
+              {
+                "sourceId": "s11",
+                "device": "GRID-west",
+                "generationId": "GW1/cp9/b5/B1",
+                "gunKey": "cp9",
+                "portId": "GW1",
+                "time": {
+                  "from": 199,
+                  "to": 205
+                },
+                "sourceInterval": {
+                  "lo": 1.6,
+                  "hi": 1.9
+                },
+                "attributedInterval": {
+                  "lo": 1.6,
+                  "hi": 1.9
+                }
+              }
+            ]
+          },
+          "adjustmentVouchers": [
+            {
+              "kind": "carbon-source-correction",
+              "voucherId": "CRJ-s7r",
+              "replacedId": "s7",
+              "replacementId": "s7r",
+              "deltaInterval": {
+                "lo": -0.9,
+                "hi": -0.9
+              },
+              "direction": "correction-down",
+              "tripId": "T8",
+              "busId": "B1"
+            },
+            {
+              "kind": "carbon-source-correction",
+              "voucherId": "CRJ-s10r",
+              "replacedId": "s10",
+              "replacementId": "s10r",
+              "deltaInterval": {
+                "lo": -1.4,
+                "hi": -1.4
+              },
+              "direction": "correction-down",
+              "tripId": "T8",
+              "busId": "B1"
+            }
+          ],
+          "underRecorded": false,
+          "overRecordedCorrected": true,
+          "skippedSessions": []
+        }
+      },
+      {
+        "tripId": "T9",
+        "trip": {
+          "lift": true,
+          "gridAllowed": true,
+          "id": "T9",
+          "from": "west",
+          "earliest": 225,
+          "latest": 265,
+          "minSeats": 6,
+          "routeKWh": [
+            10,
+            12
+          ],
+          "reason": "早高峰临时增加接驳请求"
+        },
+        "at": 292,
+        "status": "delivered",
+        "evaluation": {
+          "tripId": "T9",
+          "trip": {
+            "lift": true,
+            "gridAllowed": true,
+            "id": "T9",
+            "from": "west",
+            "earliest": 225,
+            "latest": 265,
+            "minSeats": 6,
+            "routeKWh": [
+              10,
+              12
+            ],
+            "reason": "早高峰临时增加接驳请求"
+          },
+          "at": 238,
+          "phase": "dispatch",
+          "assignment": {
+            "tripId": "T9",
+            "bus": "B2",
+            "driver": "D8",
+            "assignedAt": 225,
+            "by": "值班员",
+            "source": "assignment"
+          },
+          "bus": {
+            "id": "B2",
+            "lift": true,
+            "places": 6,
+            "reserveKWh": 5,
+            "garage": "west"
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 238,
+                "earliest": 225,
+                "latest": 265,
+                "state": "in-window",
+                "phase": "dispatch"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": true,
+              "detail": {
+                "assignment": {
+                  "tripId": "T9",
+                  "bus": "B2",
+                  "driver": "D8",
+                  "assignedAt": 225,
+                  "by": "值班员",
+                  "source": "assignment"
+                }
+              }
+            },
+            {
+              "code": "in-garage",
+              "ok": true,
+              "detail": {
+                "inGarage": true,
+                "sinceAt": 224,
+                "garage": "west",
+                "lastPresenceAt": 224,
+                "lastLeaveAt": 193
+              }
+            },
+            {
+              "code": "garage-match",
+              "ok": true,
+              "detail": {
+                "busGarage": "west",
+                "tripFrom": "west",
+                "presenceGarage": "west"
+              }
+            },
+            {
+              "code": "lift-capability",
+              "ok": true,
+              "detail": {
+                "busLift": true,
+                "tripLift": true
+              }
+            },
+            {
+              "code": "lift-witness",
+              "ok": true,
+              "detail": {
+                "witness": {
+                  "at": 224,
+                  "lift": "ready",
+                  "driver": "D8",
+                  "reader": "yard-west"
+                }
+              }
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true,
+              "detail": {
+                "places": 6,
+                "observedAvailable": 6,
+                "minSeats": 6
+              }
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true,
+              "detail": {
+                "driver": "D8",
+                "source": "assignment"
+              }
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true,
+              "detail": {
+                "latestAttestation": {
+                  "driver": "D8",
+                  "at": 224
+                }
+              }
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true,
+              "detail": {
+                "snapshotAt": 232,
+                "energyInterval": {
+                  "lo": 26.5,
+                  "hi": 27.2
+                },
+                "provableKwh": 26.5,
+                "requiredKwh": {
+                  "lo": 15,
+                  "hi": 17
+                },
+                "marginKwh": 9.5,
+                "routeInterval": [
+                  10,
+                  12
+                ],
+                "reserveKWh": 5
+              }
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true,
+              "detail": {
+                "overlaps": []
+              }
+            }
+          ],
+          "blockers": [],
+          "ok": true
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "lift-witness",
+                "occupancy-window"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 197,
+                      "garage": "west",
+                      "lastPresenceAt": 197,
+                      "lastLeaveAt": 212
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 205,
+                    "energyInterval": {
+                      "lo": 20.7,
+                      "hi": 21.2
+                    },
+                    "provableKwh": 20.7,
+                    "requiredKwh": {
+                      "lo": 15,
+                      "hi": 17
+                    },
+                    "marginKwh": 3.7,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": false,
+                  "detail": {
+                    "overlaps": [
+                      {
+                        "tripId": "T8",
+                        "from": 212,
+                        "to": 243,
+                        "status": "accepted",
+                        "at": 196
+                      },
+                      {
+                        "tripId": "T8",
+                        "from": 212,
+                        "to": 243,
+                        "status": "delivered",
+                        "at": 212
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 224,
+                      "garage": "west",
+                      "lastPresenceAt": 224,
+                      "lastLeaveAt": 238
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "west",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": true,
+                  "detail": {
+                    "witness": {
+                      "at": 224,
+                      "lift": "ready",
+                      "driver": "D8"
+                    }
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 232,
+                    "energyInterval": {
+                      "lo": 26.5,
+                      "hi": 27.2
+                    },
+                    "provableKwh": 26.5,
+                    "requiredKwh": {
+                      "lo": 15,
+                      "hi": 17
+                    },
+                    "marginKwh": 9.5,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match",
+                "lift-capability",
+                "lift-witness",
+                "energy-sufficiency"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 275,
+                      "garage": "east",
+                      "lastPresenceAt": 275,
+                      "lastLeaveAt": 292
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "west",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": false,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": true
+                  }
+                },
+                {
+                  "code": "lift-witness",
+                  "ok": false,
+                  "detail": {
+                    "witness": null
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 6
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": false,
+                  "detail": {
+                    "snapshotAt": 284,
+                    "energyInterval": {
+                      "lo": 14.2,
+                      "hi": 15
+                    },
+                    "provableKwh": 14.2,
+                    "requiredKwh": {
+                      "lo": 14,
+                      "hi": 16
+                    },
+                    "marginKwh": -1.8,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": {
+          "id": "DLV-T9",
+          "kind": "trip-delivery",
+          "title": "班次交付凭据",
+          "tripId": "T9",
+          "busId": "B2",
+          "busModel": {
+            "lift": true,
+            "places": 6,
+            "garage": "west"
+          },
+          "driverId": "D8",
+          "departedAt": 238,
+          "window": {
+            "earliest": 225,
+            "latest": 265
+          },
+          "routeKWh": [
+            10,
+            12
+          ],
+          "reserveKWh": 5,
+          "energyEvidence": {
+            "at": 232,
+            "epoch": "g7",
+            "interval": {
+              "lo": 26.5,
+              "hi": 27.2
+            },
+            "provableKwh": 26.5
+          },
+          "requiredKwh": {
+            "lo": 15,
+            "hi": 17
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true
+            },
+            {
+              "code": "assignment",
+              "ok": true
+            },
+            {
+              "code": "in-garage",
+              "ok": true
+            },
+            {
+              "code": "garage-match",
+              "ok": true
+            },
+            {
+              "code": "lift-capability",
+              "ok": true
+            },
+            {
+              "code": "lift-witness",
+              "ok": true
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true
+            }
+          ],
+          "source": "operator-dispatch",
+          "issuedAt": 238,
+          "issuedBy": "值班员"
+        },
+        "carbonReceipt": {
+          "id": "CRB-T9",
+          "kind": "carbon-account",
+          "title": "碳账户核销凭据",
+          "tripId": "T9",
+          "busId": "B2",
+          "driverId": "D8",
+          "issuedAt": 238,
+          "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+          "pv": {
+            "interval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "lines": [
+              {
+                "sourceId": "s12",
+                "device": "PV-west",
+                "generationId": "GW1/cp9/b6/B2",
+                "gunKey": "cp9",
+                "portId": "GW1",
+                "time": {
+                  "from": 226,
+                  "to": 232
+                },
+                "sourceInterval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                },
+                "attributedInterval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                },
+                "replacement": null
+              }
+            ]
+          },
+          "grid": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "adjustmentVouchers": [],
+          "underRecorded": false,
+          "overRecordedCorrected": false,
+          "skippedSessions": []
+        }
+      },
+      {
+        "tripId": "T10",
+        "trip": {
+          "lift": false,
+          "gridAllowed": false,
+          "id": "T10",
+          "from": "east",
+          "earliest": 290,
+          "latest": 330,
+          "minSeats": 4,
+          "routeKWh": [
+            7,
+            9
+          ],
+          "reason": "东车库常规接驳循环"
+        },
+        "at": 292,
+        "status": "delivered",
+        "evaluation": {
+          "tripId": "T10",
+          "trip": {
+            "lift": false,
+            "gridAllowed": false,
+            "id": "T10",
+            "from": "east",
+            "earliest": 290,
+            "latest": 330,
+            "minSeats": 4,
+            "routeKWh": [
+              7,
+              9
+            ],
+            "reason": "东车库常规接驳循环"
+          },
+          "at": 292,
+          "phase": "dispatch",
+          "assignment": {
+            "tripId": "T10",
+            "bus": "B3",
+            "driver": "D9",
+            "assignedAt": 289,
+            "by": "值班员",
+            "source": "assignment"
+          },
+          "bus": {
+            "id": "B3",
+            "lift": false,
+            "places": 12,
+            "reserveKWh": 4,
+            "garage": "east"
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true,
+              "detail": {
+                "at": 292,
+                "earliest": 290,
+                "latest": 330,
+                "state": "in-window",
+                "phase": "dispatch"
+              }
+            },
+            {
+              "code": "assignment",
+              "ok": true,
+              "detail": {
+                "assignment": {
+                  "tripId": "T10",
+                  "bus": "B3",
+                  "driver": "D9",
+                  "assignedAt": 289,
+                  "by": "值班员",
+                  "source": "assignment"
+                }
+              }
+            },
+            {
+              "code": "in-garage",
+              "ok": true,
+              "detail": {
+                "inGarage": true,
+                "sinceAt": 275,
+                "garage": "east",
+                "lastPresenceAt": 275,
+                "lastLeaveAt": null
+              }
+            },
+            {
+              "code": "garage-match",
+              "ok": true,
+              "detail": {
+                "busGarage": "east",
+                "tripFrom": "east",
+                "presenceGarage": "east"
+              }
+            },
+            {
+              "code": "lift-capability",
+              "ok": true,
+              "detail": {
+                "busLift": false,
+                "tripLift": false
+              }
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true,
+              "detail": {
+                "places": 12,
+                "observedAvailable": 12,
+                "minSeats": 4
+              }
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true,
+              "detail": {
+                "driver": "D9",
+                "source": "assignment"
+              }
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true,
+              "detail": {
+                "latestAttestation": null
+              }
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true,
+              "detail": {
+                "snapshotAt": 284,
+                "energyInterval": {
+                  "lo": 14.2,
+                  "hi": 15
+                },
+                "provableKwh": 14.2,
+                "requiredKwh": {
+                  "lo": 11,
+                  "hi": 13
+                },
+                "marginKwh": 1.2,
+                "routeInterval": [
+                  7,
+                  9
+                ],
+                "reserveKWh": 4
+              }
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true,
+              "detail": {
+                "overlaps": []
+              }
+            }
+          ],
+          "blockers": [],
+          "ok": true
+        },
+        "contention": {
+          "contended": true,
+          "eligibleBuses": [],
+          "candidates": [
+            {
+              "busId": "B1",
+              "garage": "west",
+              "lift": true,
+              "places": 10,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 197,
+                      "garage": "west",
+                      "lastPresenceAt": 197,
+                      "lastLeaveAt": 212
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "east",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": false
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 10,
+                    "observedAvailable": 10,
+                    "minSeats": 4
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 205,
+                    "energyInterval": {
+                      "lo": 20.7,
+                      "hi": 21.2
+                    },
+                    "provableKwh": 20.7,
+                    "requiredKwh": {
+                      "lo": 12,
+                      "hi": 14
+                    },
+                    "marginKwh": 6.7,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B2",
+              "garage": "west",
+              "lift": true,
+              "places": 6,
+              "eligible": false,
+              "failures": [
+                "in-garage",
+                "garage-match"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 224,
+                      "garage": "west",
+                      "lastPresenceAt": 224,
+                      "lastLeaveAt": 238
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": false,
+                  "detail": {
+                    "busGarage": "west",
+                    "tripFrom": "east",
+                    "presenceGarage": "west"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": true,
+                    "tripLift": false
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 6,
+                    "observedAvailable": 6,
+                    "minSeats": 4
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 232,
+                    "energyInterval": {
+                      "lo": 26.5,
+                      "hi": 27.2
+                    },
+                    "provableKwh": 26.5,
+                    "requiredKwh": {
+                      "lo": 12,
+                      "hi": 14
+                    },
+                    "marginKwh": 12.5,
+                    "reserveKWh": 5
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            },
+            {
+              "busId": "B3",
+              "garage": "east",
+              "lift": false,
+              "places": 12,
+              "eligible": false,
+              "failures": [
+                "in-garage"
+              ],
+              "checks": [
+                {
+                  "code": "in-garage",
+                  "ok": false,
+                  "detail": {
+                    "presence": {
+                      "inGarage": false,
+                      "sinceAt": 275,
+                      "garage": "east",
+                      "lastPresenceAt": 275,
+                      "lastLeaveAt": 292
+                    }
+                  }
+                },
+                {
+                  "code": "garage-match",
+                  "ok": true,
+                  "detail": {
+                    "busGarage": "east",
+                    "tripFrom": "east",
+                    "presenceGarage": "east"
+                  }
+                },
+                {
+                  "code": "lift-capability",
+                  "ok": true,
+                  "detail": {
+                    "busLift": false,
+                    "tripLift": false
+                  }
+                },
+                {
+                  "code": "seat-capacity",
+                  "ok": true,
+                  "detail": {
+                    "places": 12,
+                    "observedAvailable": 12,
+                    "minSeats": 4
+                  }
+                },
+                {
+                  "code": "energy-sufficiency",
+                  "ok": true,
+                  "detail": {
+                    "snapshotAt": 284,
+                    "energyInterval": {
+                      "lo": 14.2,
+                      "hi": 15
+                    },
+                    "provableKwh": 14.2,
+                    "requiredKwh": {
+                      "lo": 11,
+                      "hi": 13
+                    },
+                    "marginKwh": 1.2,
+                    "reserveKWh": 4
+                  }
+                },
+                {
+                  "code": "occupancy-window",
+                  "ok": true,
+                  "detail": {
+                    "overlaps": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "deliveryReceipt": {
+          "id": "DLV-T10",
+          "kind": "trip-delivery",
+          "title": "班次交付凭据",
+          "tripId": "T10",
+          "busId": "B3",
+          "busModel": {
+            "lift": false,
+            "places": 12,
+            "garage": "east"
+          },
+          "driverId": "D9",
+          "departedAt": 292,
+          "window": {
+            "earliest": 290,
+            "latest": 330
+          },
+          "routeKWh": [
+            7,
+            9
+          ],
+          "reserveKWh": 4,
+          "energyEvidence": {
+            "at": 284,
+            "epoch": "h1",
+            "interval": {
+              "lo": 14.2,
+              "hi": 15
+            },
+            "provableKwh": 14.2
+          },
+          "requiredKwh": {
+            "lo": 11,
+            "hi": 13
+          },
+          "checks": [
+            {
+              "code": "time-window",
+              "ok": true
+            },
+            {
+              "code": "assignment",
+              "ok": true
+            },
+            {
+              "code": "in-garage",
+              "ok": true
+            },
+            {
+              "code": "garage-match",
+              "ok": true
+            },
+            {
+              "code": "lift-capability",
+              "ok": true
+            },
+            {
+              "code": "seat-capacity",
+              "ok": true
+            },
+            {
+              "code": "driver-assignment",
+              "ok": true
+            },
+            {
+              "code": "driver-consistency",
+              "ok": true
+            },
+            {
+              "code": "energy-sufficiency",
+              "ok": true
+            },
+            {
+              "code": "occupancy-window",
+              "ok": true
+            }
+          ],
+          "source": "operator-dispatch",
+          "issuedAt": 292,
+          "issuedBy": "值班员"
+        },
+        "carbonReceipt": {
+          "id": "CRB-T10",
+          "kind": "carbon-account",
+          "title": "碳账户核销凭据",
+          "tripId": "T10",
+          "busId": "B3",
+          "driverId": "D9",
+          "issuedAt": 292,
+          "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+          "pv": {
+            "interval": {
+              "lo": 1.5,
+              "hi": 1.8
+            },
+            "lines": [
+              {
+                "sourceId": "s20",
+                "device": "PV-east",
+                "generationId": "GE1/cp11/b7/B3",
+                "gunKey": "cp11",
+                "portId": "GE1",
+                "time": {
+                  "from": 278,
+                  "to": 284
+                },
+                "sourceInterval": {
+                  "lo": 1.5,
+                  "hi": 1.8
+                },
+                "attributedInterval": {
+                  "lo": 1.5,
+                  "hi": 1.8
+                },
+                "replacement": null
+              }
+            ]
+          },
+          "grid": {
+            "interval": {
+              "lo": 0,
+              "hi": 0
+            },
+            "lines": []
+          },
+          "adjustmentVouchers": [],
+          "underRecorded": false,
+          "overRecordedCorrected": false,
+          "skippedSessions": []
+        }
+      }
+    ],
+    "buses": [
+      {
+        "busId": "B1",
+        "model": {
+          "garage": "west",
+          "lift": true,
+          "places": 10,
+          "reserveKWh": 5,
+          "id": "B1"
+        },
+        "at": 292,
+        "presence": {
+          "inGarage": false,
+          "sinceAt": 197,
+          "garage": "west",
+          "lastPresenceAt": 197,
+          "lastLeaveAt": 212
+        },
+        "latestEnergy": {
+          "at": 205,
+          "epoch": "e9",
+          "interval": {
+            "lo": 20.7,
+            "hi": 21.2
+          }
+        },
+        "reserveKWh": 5,
+        "remainingRouteRangeKwh": {
+          "lo": 15.7,
+          "hi": 16.2
+        },
+        "compatibleTrips": [
+          "T7",
+          "T8",
+          "T9"
+        ],
+        "sessions": [
+          {
+            "generationId": "GW1/cp9/b4/B1",
+            "portId": "GW1",
+            "gunKey": "cp9",
+            "epoch": "b4",
+            "connectedAt": 98,
+            "disconnectedAt": 184,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "reconciliationStatus": "corroborated",
+            "gunInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "pv": [
+              {
+                "sourceId": "s7r",
+                "interval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                },
+                "replacement": {
+                  "replacedId": "s7",
+                  "replacementId": "s7r",
+                  "deltaInterval": {
+                    "lo": -0.9,
+                    "hi": -0.9
+                  },
+                  "direction": "correction-down"
+                }
+              }
+            ],
+            "grid": [],
+            "chunks": [
+              {
+                "id": "GW1/cp9/B1/99-110",
+                "from": 99,
+                "to": 110,
+                "interval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                },
+                "powerKw": {
+                  "lo": 6.545,
+                  "hi": 8.182
+                },
+                "powerWithinPort": true
+              }
+            ]
+          },
+          {
+            "generationId": "GW1/cp9/b5/B1",
+            "portId": "GW1",
+            "gunKey": "cp9",
+            "epoch": "b5",
+            "connectedAt": 199,
+            "disconnectedAt": 206,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2.4,
+              "hi": 2.6
+            },
+            "reconciliationStatus": "corroborated",
+            "gunInterval": {
+              "lo": 2.4,
+              "hi": 2.6
+            },
+            "pv": [
+              {
+                "sourceId": "s10r",
+                "interval": {
+                  "lo": 0.6,
+                  "hi": 0.9
+                },
+                "replacement": {
+                  "replacedId": "s10",
+                  "replacementId": "s10r",
+                  "deltaInterval": {
+                    "lo": -1.4,
+                    "hi": -1.4
+                  },
+                  "direction": "correction-down"
+                }
+              }
+            ],
+            "grid": [
+              {
+                "sourceId": "s11",
+                "interval": {
+                  "lo": 1.6,
+                  "hi": 1.9
+                }
+              }
+            ],
+            "chunks": [
+              {
+                "id": "GW1/cp9/B1/199-205",
+                "from": 199,
+                "to": 205,
+                "interval": {
+                  "lo": 2.4,
+                  "hi": 2.6
+                },
+                "powerKw": {
+                  "lo": 24,
+                  "hi": 26
+                },
+                "powerWithinPort": true
+              }
+            ]
+          }
+        ],
+        "shifts": [
+          {
+            "tripId": "T8",
+            "role": "accepted",
+            "driver": "D7",
+            "assignedAt": 196,
+            "window": [
+              212,
+              243
+            ]
+          },
+          {
+            "tripId": "T8",
+            "role": "delivered",
+            "driver": "D7",
+            "departedAt": 212,
+            "source": "operator-dispatch"
+          }
+        ],
+        "driverHandovers": [],
+        "receipts": [
+          {
+            "id": "DLV-T8",
+            "kind": "trip-delivery",
+            "tripId": "T8",
+            "issuedAt": 212
+          },
+          {
+            "id": "CRB-T8",
+            "kind": "carbon-account",
+            "tripId": "T8",
+            "issuedAt": 212
+          }
+        ]
+      },
+      {
+        "busId": "B2",
+        "model": {
+          "garage": "west",
+          "lift": true,
+          "places": 6,
+          "reserveKWh": 5,
+          "id": "B2"
+        },
+        "at": 292,
+        "presence": {
+          "inGarage": false,
+          "sinceAt": 224,
+          "garage": "west",
+          "lastPresenceAt": 224,
+          "lastLeaveAt": 238
+        },
+        "latestEnergy": {
+          "at": 232,
+          "epoch": "g7",
+          "interval": {
+            "lo": 26.5,
+            "hi": 27.2
+          }
+        },
+        "reserveKWh": 5,
+        "remainingRouteRangeKwh": {
+          "lo": 21.5,
+          "hi": 22.2
+        },
+        "compatibleTrips": [
+          "T7",
+          "T8",
+          "T9"
+        ],
+        "sessions": [
+          {
+            "generationId": "GW1/cp6/b2/B2",
+            "portId": "GW1",
+            "gunKey": "cp6",
+            "epoch": "b2",
+            "connectedAt": 61,
+            "disconnectedAt": null,
+            "evidenceStatus": "staleReplay",
+            "effectiveInterval": null,
+            "reconciliationStatus": "no-energy",
+            "gunInterval": null,
+            "pv": [],
+            "grid": [],
+            "chunks": []
+          },
+          {
+            "generationId": "GW1/cp9/b6/B2",
+            "portId": "GW1",
+            "gunKey": "cp9",
+            "epoch": "b6",
+            "connectedAt": 226,
+            "disconnectedAt": 233,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2.5,
+              "hi": 2.8
+            },
+            "reconciliationStatus": "corroborated",
+            "gunInterval": {
+              "lo": 2.5,
+              "hi": 2.8
+            },
+            "pv": [
+              {
+                "sourceId": "s12",
+                "interval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                },
+                "replacement": null
+              }
+            ],
+            "grid": [],
+            "chunks": [
+              {
+                "id": "GW1/cp9/B2/226-232",
+                "from": 226,
+                "to": 232,
+                "interval": {
+                  "lo": 2.5,
+                  "hi": 2.8
+                },
+                "powerKw": {
+                  "lo": 25,
+                  "hi": 28
+                },
+                "powerWithinPort": true
+              }
+            ]
+          }
+        ],
+        "shifts": [
+          {
+            "tripId": "T9",
+            "role": "accepted",
+            "driver": "D8",
+            "assignedAt": 225,
+            "window": [
+              225,
+              265
+            ]
+          },
+          {
+            "tripId": "T7",
+            "role": "dispatched-device",
+            "driver": "D8",
+            "departedAt": 193,
+            "reader": "yard-west"
+          },
+          {
+            "tripId": "T7",
+            "role": "delivered",
+            "driver": "D8",
+            "departedAt": 193,
+            "source": "device-dispatch"
+          },
+          {
+            "tripId": "T9",
+            "role": "delivered",
+            "driver": "D8",
+            "departedAt": 238,
+            "source": "operator-dispatch"
+          }
+        ],
+        "driverHandovers": [],
+        "receipts": [
+          {
+            "id": "DLV-T7",
+            "kind": "trip-delivery",
+            "tripId": "T7",
+            "issuedAt": 193
+          },
+          {
+            "id": "CRB-T7",
+            "kind": "carbon-account",
+            "tripId": "T7",
+            "issuedAt": 193
+          },
+          {
+            "id": "DLV-T9",
+            "kind": "trip-delivery",
+            "tripId": "T9",
+            "issuedAt": 238
+          },
+          {
+            "id": "CRB-T9",
+            "kind": "carbon-account",
+            "tripId": "T9",
+            "issuedAt": 238
+          }
+        ]
+      },
+      {
+        "busId": "B3",
+        "model": {
+          "garage": "east",
+          "lift": false,
+          "places": 12,
+          "reserveKWh": 4,
+          "id": "B3"
+        },
+        "at": 292,
+        "presence": {
+          "inGarage": false,
+          "sinceAt": 275,
+          "garage": "east",
+          "lastPresenceAt": 275,
+          "lastLeaveAt": 292
+        },
+        "latestEnergy": {
+          "at": 284,
+          "epoch": "h1",
+          "interval": {
+            "lo": 14.2,
+            "hi": 15
+          }
+        },
+        "reserveKWh": 4,
+        "remainingRouteRangeKwh": {
+          "lo": 10.2,
+          "hi": 11
+        },
+        "compatibleTrips": [
+          "T10"
+        ],
+        "sessions": [
+          {
+            "generationId": "GE1/cp11/b7/B3",
+            "portId": "GE1",
+            "gunKey": "cp11",
+            "epoch": "b7",
+            "connectedAt": 278,
+            "disconnectedAt": 285,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2,
+              "hi": 2.2
+            },
+            "reconciliationStatus": "corroborated",
+            "gunInterval": {
+              "lo": 2,
+              "hi": 2.2
+            },
+            "pv": [
+              {
+                "sourceId": "s20",
+                "interval": {
+                  "lo": 1.5,
+                  "hi": 1.8
+                },
+                "replacement": null
+              }
+            ],
+            "grid": [],
+            "chunks": [
+              {
+                "id": "GE1/cp11/B3/278-284",
+                "from": 278,
+                "to": 284,
+                "interval": {
+                  "lo": 2,
+                  "hi": 2.2
+                },
+                "powerKw": {
+                  "lo": 20,
+                  "hi": 22
+                },
+                "powerWithinPort": true
+              }
+            ]
+          }
+        ],
+        "shifts": [
+          {
+            "tripId": "T10",
+            "role": "accepted",
+            "driver": "D9",
+            "assignedAt": 289,
+            "window": [
+              290,
+              330
+            ]
+          },
+          {
+            "tripId": "T10",
+            "role": "delivered",
+            "driver": "D9",
+            "departedAt": 292,
+            "source": "operator-dispatch"
+          }
+        ],
+        "driverHandovers": [],
+        "receipts": [
+          {
+            "id": "DLV-T10",
+            "kind": "trip-delivery",
+            "tripId": "T10",
+            "issuedAt": 292
+          },
+          {
+            "id": "CRB-T10",
+            "kind": "carbon-account",
+            "tripId": "T10",
+            "issuedAt": 292
+          }
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "portId": "GW1",
+        "port": {
+          "maxKw": 28,
+          "requiresLiftBay": true
+        },
+        "garage": "west",
+        "facility": {
+          "portId": "GW1",
+          "available": true
+        },
+        "at": 292,
+        "activeGenerations": [],
+        "history": [
+          {
+            "generationId": "GW1/cp6/b2/B2",
+            "bus": "B2",
+            "gunKey": "cp6",
+            "connectedAt": 61,
+            "disconnectedAt": null,
+            "evidenceStatus": "staleReplay",
+            "effectiveInterval": null,
+            "reconciliationStatus": "no-energy"
+          },
+          {
+            "generationId": "GW1/cp9/b4/B1",
+            "bus": "B1",
+            "gunKey": "cp9",
+            "connectedAt": 98,
+            "disconnectedAt": 184,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "reconciliationStatus": "corroborated"
+          },
+          {
+            "generationId": "GW1/cp9/b5/B1",
+            "bus": "B1",
+            "gunKey": "cp9",
+            "connectedAt": 199,
+            "disconnectedAt": 206,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2.4,
+              "hi": 2.6
+            },
+            "reconciliationStatus": "corroborated"
+          },
+          {
+            "generationId": "GW1/cp9/b6/B2",
+            "bus": "B2",
+            "gunKey": "cp9",
+            "connectedAt": 226,
+            "disconnectedAt": 233,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2.5,
+              "hi": 2.8
+            },
+            "reconciliationStatus": "corroborated"
+          }
+        ]
+      },
+      {
+        "portId": "GW2",
+        "port": {
+          "maxKw": 24,
+          "requiresLiftBay": false
+        },
+        "garage": "west",
+        "facility": {
+          "portId": "GW2",
+          "available": true
+        },
+        "at": 292,
+        "activeGenerations": [],
+        "history": []
+      },
+      {
+        "portId": "GE1",
+        "port": {
+          "maxKw": 22,
+          "requiresLiftBay": false
+        },
+        "garage": "east",
+        "facility": {
+          "portId": "GE1",
+          "available": true
+        },
+        "at": 292,
+        "activeGenerations": [],
+        "history": [
+          {
+            "generationId": "GE1/cp11/b7/B3",
+            "bus": "B3",
+            "gunKey": "cp11",
+            "connectedAt": 278,
+            "disconnectedAt": 285,
+            "evidenceStatus": "closed",
+            "effectiveInterval": {
+              "lo": 2,
+              "hi": 2.2
+            },
+            "reconciliationStatus": "corroborated"
+          }
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "generationId": "GW1/cp6/b2/B2",
+        "portId": "GW1",
+        "gunKey": "cp6",
+        "bus": "B2",
+        "epoch": "b2",
+        "connectedAt": 61,
+        "disconnectedAt": null,
+        "firstReceivedAt": 143,
+        "lastReceivedAt": 143,
+        "evidenceStatus": "staleReplay",
+        "staleReplay": true,
+        "reconciliationStatus": "no-energy",
+        "effectiveInterval": null,
+        "gunInterval": null,
+        "notes": [],
+        "chunks": [],
+        "pvLines": [],
+        "gridLines": [],
+        "classificationReasons": [
+          "late-replay-of-older-generation",
+          "no-correlated-energy-feedback"
+        ]
+      },
+      {
+        "generationId": "GW1/cp9/b4/B1",
+        "portId": "GW1",
+        "gunKey": "cp9",
+        "bus": "B1",
+        "epoch": "b4",
+        "connectedAt": 98,
+        "disconnectedAt": 184,
+        "firstReceivedAt": 99,
+        "lastReceivedAt": 185,
+        "evidenceStatus": "closed",
+        "staleReplay": false,
+        "reconciliationStatus": "corroborated",
+        "effectiveInterval": {
+          "lo": 1.2,
+          "hi": 1.5
+        },
+        "gunInterval": {
+          "lo": 1.2,
+          "hi": 1.5
+        },
+        "notes": [],
+        "chunks": [
+          {
+            "id": "GW1/cp9/B1/99-110",
+            "from": 99,
+            "to": 110,
+            "interval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "powerKw": {
+              "lo": 6.545,
+              "hi": 8.182
+            },
+            "portMaxKw": 28,
+            "powerWithinPort": true
+          }
+        ],
+        "pvLines": [
+          {
+            "sourceId": "s7r",
+            "device": "PV-west",
+            "component": "pv",
+            "garage": "west",
+            "from": 99,
+            "to": 110,
+            "sourceInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "attributedInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "segments": [
+              {
+                "chunkId": "GW1/cp9/B1/99-110",
+                "overlapMinutes": 11,
+                "interval": {
+                  "lo": 0.2,
+                  "hi": 0.6
+                }
+              }
+            ],
+            "replacement": {
+              "replacedId": "s7",
+              "replacementId": "s7r",
+              "deltaInterval": {
+                "lo": -0.9,
+                "hi": -0.9
+              },
+              "direction": "correction-down"
+            }
+          }
+        ],
+        "gridLines": [],
+        "classificationReasons": []
+      },
+      {
+        "generationId": "GW1/cp9/b5/B1",
+        "portId": "GW1",
+        "gunKey": "cp9",
+        "bus": "B1",
+        "epoch": "b5",
+        "connectedAt": 199,
+        "disconnectedAt": 206,
+        "firstReceivedAt": 200,
+        "lastReceivedAt": 211,
+        "evidenceStatus": "closed",
+        "staleReplay": false,
+        "reconciliationStatus": "corroborated",
+        "effectiveInterval": {
+          "lo": 2.4,
+          "hi": 2.6
+        },
+        "gunInterval": {
+          "lo": 2.4,
+          "hi": 2.6
+        },
+        "notes": [],
+        "chunks": [
+          {
+            "id": "GW1/cp9/B1/199-205",
+            "from": 199,
+            "to": 205,
+            "interval": {
+              "lo": 2.4,
+              "hi": 2.6
+            },
+            "powerKw": {
+              "lo": 24,
+              "hi": 26
+            },
+            "portMaxKw": 28,
+            "powerWithinPort": true
+          }
+        ],
+        "pvLines": [
+          {
+            "sourceId": "s10r",
+            "device": "PV-west",
+            "component": "pv",
+            "garage": "west",
+            "from": 199,
+            "to": 205,
+            "sourceInterval": {
+              "lo": 0.6,
+              "hi": 0.9
+            },
+            "attributedInterval": {
+              "lo": 0.6,
+              "hi": 0.9
+            },
+            "segments": [
+              {
+                "chunkId": "GW1/cp9/B1/199-205",
+                "overlapMinutes": 6,
+                "interval": {
+                  "lo": 0.6,
+                  "hi": 0.9
+                }
+              }
+            ],
+            "replacement": {
+              "replacedId": "s10",
+              "replacementId": "s10r",
+              "deltaInterval": {
+                "lo": -1.4,
+                "hi": -1.4
+              },
+              "direction": "correction-down"
+            }
+          }
+        ],
+        "gridLines": [
+          {
+            "sourceId": "s11",
+            "device": "GRID-west",
+            "component": "grid",
+            "garage": "west",
+            "from": 199,
+            "to": 205,
+            "sourceInterval": {
+              "lo": 1.6,
+              "hi": 1.9
+            },
+            "attributedInterval": {
+              "lo": 1.6,
+              "hi": 1.9
+            },
+            "segments": [
+              {
+                "chunkId": "GW1/cp9/B1/199-205",
+                "overlapMinutes": 6,
+                "interval": {
+                  "lo": 1.6,
+                  "hi": 1.9
+                }
+              }
+            ],
+            "replacement": null
+          }
+        ],
+        "classificationReasons": []
+      },
+      {
+        "generationId": "GW1/cp9/b6/B2",
+        "portId": "GW1",
+        "gunKey": "cp9",
+        "bus": "B2",
+        "epoch": "b6",
+        "connectedAt": 226,
+        "disconnectedAt": 233,
+        "firstReceivedAt": 227,
+        "lastReceivedAt": 236,
+        "evidenceStatus": "closed",
+        "staleReplay": false,
+        "reconciliationStatus": "corroborated",
+        "effectiveInterval": {
+          "lo": 2.5,
+          "hi": 2.8
+        },
+        "gunInterval": {
+          "lo": 2.5,
+          "hi": 2.8
+        },
+        "notes": [],
+        "chunks": [
+          {
+            "id": "GW1/cp9/B2/226-232",
+            "from": 226,
+            "to": 232,
+            "interval": {
+              "lo": 2.5,
+              "hi": 2.8
+            },
+            "powerKw": {
+              "lo": 25,
+              "hi": 28
+            },
+            "portMaxKw": 28,
+            "powerWithinPort": true
+          }
+        ],
+        "pvLines": [
+          {
+            "sourceId": "s12",
+            "device": "PV-west",
+            "component": "pv",
+            "garage": "west",
+            "from": 226,
+            "to": 232,
+            "sourceInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "attributedInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "segments": [
+              {
+                "chunkId": "GW1/cp9/B2/226-232",
+                "overlapMinutes": 6,
+                "interval": {
+                  "lo": 1.2,
+                  "hi": 1.5
+                }
+              }
+            ],
+            "replacement": null
+          }
+        ],
+        "gridLines": [],
+        "classificationReasons": []
+      },
+      {
+        "generationId": "GE1/cp11/b7/B3",
+        "portId": "GE1",
+        "gunKey": "cp11",
+        "bus": "B3",
+        "epoch": "b7",
+        "connectedAt": 278,
+        "disconnectedAt": 285,
+        "firstReceivedAt": 279,
+        "lastReceivedAt": 288,
+        "evidenceStatus": "closed",
+        "staleReplay": false,
+        "reconciliationStatus": "corroborated",
+        "effectiveInterval": {
+          "lo": 2,
+          "hi": 2.2
+        },
+        "gunInterval": {
+          "lo": 2,
+          "hi": 2.2
+        },
+        "notes": [],
+        "chunks": [
+          {
+            "id": "GE1/cp11/B3/278-284",
+            "from": 278,
+            "to": 284,
+            "interval": {
+              "lo": 2,
+              "hi": 2.2
+            },
+            "powerKw": {
+              "lo": 20,
+              "hi": 22
+            },
+            "portMaxKw": 22,
+            "powerWithinPort": true
+          }
+        ],
+        "pvLines": [
+          {
+            "sourceId": "s20",
+            "device": "PV-east",
+            "component": "pv",
+            "garage": "east",
+            "from": 278,
+            "to": 284,
+            "sourceInterval": {
+              "lo": 1.5,
+              "hi": 1.8
+            },
+            "attributedInterval": {
+              "lo": 1.5,
+              "hi": 1.8
+            },
+            "segments": [
+              {
+                "chunkId": "GE1/cp11/B3/278-284",
+                "overlapMinutes": 6,
+                "interval": {
+                  "lo": 1.5,
+                  "hi": 1.8
+                }
+              }
+            ],
+            "replacement": null
+          }
+        ],
+        "gridLines": [],
+        "classificationReasons": []
+      }
+    ],
+    "sources": {
+      "effective": [
+        {
+          "id": "s7r",
+          "replaces": "s7",
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 99,
+          "to": 110,
+          "interval": {
+            "lo": 0.2,
+            "hi": 0.6
+          },
+          "seq": 7
+        },
+        {
+          "id": "s8",
+          "replaces": null,
+          "device": "GRID-west",
+          "garage": "west",
+          "component": "grid",
+          "from": 110,
+          "to": 165,
+          "interval": {
+            "lo": 2.5,
+            "hi": 3.1
+          },
+          "seq": 11
+        },
+        {
+          "id": "s10r",
+          "replaces": "s10",
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 199,
+          "to": 205,
+          "interval": {
+            "lo": 0.6,
+            "hi": 0.9
+          },
+          "seq": 20
+        },
+        {
+          "id": "s11",
+          "replaces": null,
+          "device": "GRID-west",
+          "garage": "west",
+          "component": "grid",
+          "from": 199,
+          "to": 205,
+          "interval": {
+            "lo": 1.6,
+            "hi": 1.9
+          },
+          "seq": 21
+        },
+        {
+          "id": "s12",
+          "replaces": null,
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 226,
+          "to": 232,
+          "interval": {
+            "lo": 1.2,
+            "hi": 1.5
+          },
+          "seq": 28
+        },
+        {
+          "id": "s20",
+          "replaces": null,
+          "device": "PV-east",
+          "garage": "east",
+          "component": "pv",
+          "from": 278,
+          "to": 284,
+          "interval": {
+            "lo": 1.5,
+            "hi": 1.8
+          },
+          "seq": 35
+        }
+      ],
+      "superseded": [
+        {
+          "id": "s7",
+          "replaces": null,
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 99,
+          "to": 110,
+          "interval": {
+            "lo": 1.1,
+            "hi": 1.5
+          },
+          "seq": 5,
+          "replacedBy": "s7r"
+        },
+        {
+          "id": "s10",
+          "replaces": null,
+          "device": "PV-west",
+          "garage": "west",
+          "component": "pv",
+          "from": 199,
+          "to": 205,
+          "interval": {
+            "lo": 2,
+            "hi": 2.3
+          },
+          "seq": 18,
+          "replacedBy": "s10r"
+        }
+      ]
+    },
+    "powerDecisions": [
+      {
+        "id": "PSW-T8-3",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "at": 211,
+        "target": "grid",
+        "sourceId": "s10r",
+        "reason": "光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐",
+        "by": "值班员",
+        "status": "decided"
+      }
+    ],
+    "handovers": [],
+    "receipts": [
+      {
+        "id": "DLV-T7",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T7",
+        "busId": "B2",
+        "busModel": {
+          "lift": true,
+          "places": 6,
+          "garage": "west"
+        },
+        "driverId": "D8",
+        "departedAt": 193,
+        "window": {
+          "earliest": 182,
+          "latest": 209
+        },
+        "routeKWh": [
+          11,
+          13
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 151,
+          "epoch": "g7",
+          "interval": {
+            "lo": 20,
+            "hi": 21
+          },
+          "provableKwh": 20
+        },
+        "requiredKwh": {
+          "lo": 16,
+          "hi": 18
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "device-dispatch",
+        "issuedAt": 193,
+        "issuedBy": "yard-west"
+      },
+      {
+        "id": "CRB-T7",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T7",
+        "busId": "B2",
+        "driverId": "D8",
+        "issuedAt": 193,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T8",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T8",
+        "busId": "B1",
+        "busModel": {
+          "lift": true,
+          "places": 10,
+          "garage": "west"
+        },
+        "driverId": "D7",
+        "departedAt": 212,
+        "window": {
+          "earliest": 212,
+          "latest": 243
+        },
+        "routeKWh": [
+          9,
+          11
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 205,
+          "epoch": "e9",
+          "interval": {
+            "lo": 20.7,
+            "hi": 21.2
+          },
+          "provableKwh": 20.7
+        },
+        "requiredKwh": {
+          "lo": 14,
+          "hi": 16
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 212,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T8",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T8",
+        "busId": "B1",
+        "driverId": "D7",
+        "issuedAt": 212,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 0.8,
+            "hi": 1.5
+          },
+          "lines": [
+            {
+              "sourceId": "s7r",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b4/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 99,
+                "to": 110
+              },
+              "sourceInterval": {
+                "lo": 0.2,
+                "hi": 0.6
+              },
+              "attributedInterval": {
+                "lo": 0.2,
+                "hi": 0.6
+              },
+              "replacement": {
+                "replacedId": "s7",
+                "replacementId": "s7r",
+                "deltaInterval": {
+                  "lo": -0.9,
+                  "hi": -0.9
+                },
+                "direction": "correction-down"
+              }
+            },
+            {
+              "sourceId": "s10r",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b5/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 199,
+                "to": 205
+              },
+              "sourceInterval": {
+                "lo": 0.6,
+                "hi": 0.9
+              },
+              "attributedInterval": {
+                "lo": 0.6,
+                "hi": 0.9
+              },
+              "replacement": {
+                "replacedId": "s10",
+                "replacementId": "s10r",
+                "deltaInterval": {
+                  "lo": -1.4,
+                  "hi": -1.4
+                },
+                "direction": "correction-down"
+              }
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 1.6,
+            "hi": 1.9
+          },
+          "lines": [
+            {
+              "sourceId": "s11",
+              "device": "GRID-west",
+              "generationId": "GW1/cp9/b5/B1",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 199,
+                "to": 205
+              },
+              "sourceInterval": {
+                "lo": 1.6,
+                "hi": 1.9
+              },
+              "attributedInterval": {
+                "lo": 1.6,
+                "hi": 1.9
+              }
+            }
+          ]
+        },
+        "adjustmentVouchers": [
+          {
+            "kind": "carbon-source-correction",
+            "voucherId": "CRJ-s7r",
+            "replacedId": "s7",
+            "replacementId": "s7r",
+            "deltaInterval": {
+              "lo": -0.9,
+              "hi": -0.9
+            },
+            "direction": "correction-down",
+            "tripId": "T8",
+            "busId": "B1"
+          },
+          {
+            "kind": "carbon-source-correction",
+            "voucherId": "CRJ-s10r",
+            "replacedId": "s10",
+            "replacementId": "s10r",
+            "deltaInterval": {
+              "lo": -1.4,
+              "hi": -1.4
+            },
+            "direction": "correction-down",
+            "tripId": "T8",
+            "busId": "B1"
+          }
+        ],
+        "underRecorded": false,
+        "overRecordedCorrected": true,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T9",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T9",
+        "busId": "B2",
+        "busModel": {
+          "lift": true,
+          "places": 6,
+          "garage": "west"
+        },
+        "driverId": "D8",
+        "departedAt": 238,
+        "window": {
+          "earliest": 225,
+          "latest": 265
+        },
+        "routeKWh": [
+          10,
+          12
+        ],
+        "reserveKWh": 5,
+        "energyEvidence": {
+          "at": 232,
+          "epoch": "g7",
+          "interval": {
+            "lo": 26.5,
+            "hi": 27.2
+          },
+          "provableKwh": 26.5
+        },
+        "requiredKwh": {
+          "lo": 15,
+          "hi": 17
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "lift-witness",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 238,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T9",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T9",
+        "busId": "B2",
+        "driverId": "D8",
+        "issuedAt": 238,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 1.2,
+            "hi": 1.5
+          },
+          "lines": [
+            {
+              "sourceId": "s12",
+              "device": "PV-west",
+              "generationId": "GW1/cp9/b6/B2",
+              "gunKey": "cp9",
+              "portId": "GW1",
+              "time": {
+                "from": 226,
+                "to": 232
+              },
+              "sourceInterval": {
+                "lo": 1.2,
+                "hi": 1.5
+              },
+              "attributedInterval": {
+                "lo": 1.2,
+                "hi": 1.5
+              },
+              "replacement": null
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      },
+      {
+        "id": "DLV-T10",
+        "kind": "trip-delivery",
+        "title": "班次交付凭据",
+        "tripId": "T10",
+        "busId": "B3",
+        "busModel": {
+          "lift": false,
+          "places": 12,
+          "garage": "east"
+        },
+        "driverId": "D9",
+        "departedAt": 292,
+        "window": {
+          "earliest": 290,
+          "latest": 330
+        },
+        "routeKWh": [
+          7,
+          9
+        ],
+        "reserveKWh": 4,
+        "energyEvidence": {
+          "at": 284,
+          "epoch": "h1",
+          "interval": {
+            "lo": 14.2,
+            "hi": 15
+          },
+          "provableKwh": 14.2
+        },
+        "requiredKwh": {
+          "lo": 11,
+          "hi": 13
+        },
+        "checks": [
+          {
+            "code": "time-window",
+            "ok": true
+          },
+          {
+            "code": "assignment",
+            "ok": true
+          },
+          {
+            "code": "in-garage",
+            "ok": true
+          },
+          {
+            "code": "garage-match",
+            "ok": true
+          },
+          {
+            "code": "lift-capability",
+            "ok": true
+          },
+          {
+            "code": "seat-capacity",
+            "ok": true
+          },
+          {
+            "code": "driver-assignment",
+            "ok": true
+          },
+          {
+            "code": "driver-consistency",
+            "ok": true
+          },
+          {
+            "code": "energy-sufficiency",
+            "ok": true
+          },
+          {
+            "code": "occupancy-window",
+            "ok": true
+          }
+        ],
+        "source": "operator-dispatch",
+        "issuedAt": 292,
+        "issuedBy": "值班员"
+      },
+      {
+        "id": "CRB-T10",
+        "kind": "carbon-account",
+        "title": "碳账户核销凭据",
+        "tripId": "T10",
+        "busId": "B3",
+        "driverId": "D9",
+        "issuedAt": 292,
+        "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+        "pv": {
+          "interval": {
+            "lo": 1.5,
+            "hi": 1.8
+          },
+          "lines": [
+            {
+              "sourceId": "s20",
+              "device": "PV-east",
+              "generationId": "GE1/cp11/b7/B3",
+              "gunKey": "cp11",
+              "portId": "GE1",
+              "time": {
+                "from": 278,
+                "to": 284
+              },
+              "sourceInterval": {
+                "lo": 1.5,
+                "hi": 1.8
+              },
+              "attributedInterval": {
+                "lo": 1.5,
+                "hi": 1.8
+              },
+              "replacement": null
+            }
+          ]
+        },
+        "grid": {
+          "interval": {
+            "lo": 0,
+            "hi": 0
+          },
+          "lines": []
+        },
+        "adjustmentVouchers": [],
+        "underRecorded": false,
+        "overRecordedCorrected": false,
+        "skippedSessions": []
+      }
+    ],
+    "actions": [
+      {
+        "kind": "attribute-session",
+        "tripId": "T8",
+        "generationId": "GW1/cp9/b4/B1",
+        "at": 196,
+        "by": "值班员"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "assignedAt": 196,
+        "by": "值班员"
+      },
+      {
+        "kind": "power-switch",
+        "id": "PSW-T8-3",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "at": 211,
+        "target": "grid",
+        "sourceId": "s10r",
+        "reason": "光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐",
+        "by": "值班员",
+        "status": "decided"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T8",
+        "bus": "B1",
+        "driver": "D7",
+        "at": 212,
+        "by": "值班员"
+      },
+      {
+        "kind": "add-trip",
+        "at": 212,
+        "tripId": "T9"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T9",
+        "bus": "B2",
+        "driver": "D8",
+        "assignedAt": 225,
+        "by": "值班员"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T9",
+        "bus": "B2",
+        "driver": "D8",
+        "at": 238,
+        "by": "值班员"
+      },
+      {
+        "kind": "add-trip",
+        "at": 270,
+        "tripId": "T10"
+      },
+      {
+        "kind": "attribute-session",
+        "tripId": "T10",
+        "generationId": "GE1/cp11/b7/B3",
+        "at": 289,
+        "by": "值班员"
+      },
+      {
+        "kind": "assign",
+        "tripId": "T10",
+        "bus": "B3",
+        "driver": "D9",
+        "assignedAt": 289,
+        "by": "值班员"
+      },
+      {
+        "kind": "dispatch",
+        "tripId": "T10",
+        "bus": "B3",
+        "driver": "D9",
+        "at": 292,
+        "by": "值班员"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "at": 195,
+      "name": "assign-T8-B1",
+      "summary": "受理 T8 给 B1/D7，并把早间 b4 充电代次显式归属 T8",
+      "ok": false,
+      "blockers": [
+        "lift-witness"
+      ]
+    },
+    {
+      "seq": 2,
+      "at": 198,
+      "name": "witness-B1-T8",
+      "summary": "现场见证 B1/T8 升降设施 ready、司机 D7",
+      "ok": true,
+      "blockers": []
+    },
+    {
+      "seq": 3,
+      "at": 211,
+      "name": "charge-B1-b5",
+      "summary": "GW1/cp9 b5 实充 [2.4,2.6]kWh 与车载反馈互证；光伏更正为 [0.6,0.9]，市电 s11 [1.6,1.9] 补齐"
+    },
+    {
+      "seq": 4,
+      "at": 211,
+      "name": "switch-T8-grid",
+      "summary": "在最早发车 212 之前完成 PV->GRID 换源决定",
+      "decisionId": "PSW-T8-3"
+    },
+    {
+      "seq": 5,
+      "at": 212,
+      "name": "dispatch-T8-B1",
+      "summary": "T8 于 t=212 由 B1/D7 出库，出具交付与碳凭据",
+      "deliveryId": "DLV-T8",
+      "carbonId": "CRB-T8",
+      "pv": {
+        "lo": 0.8,
+        "hi": 1.5
+      },
+      "adjustments": [
+        "CRJ-s7r",
+        "CRJ-s10r"
+      ]
+    },
+    {
+      "seq": 6,
+      "at": 212,
+      "name": "request-T9-contention",
+      "summary": "新增 T9 与 T8 同车型争用：B1 已出库且窗口重叠，B2 尚未回库，B3 车库/升降不符",
+      "contended": true,
+      "eligibleBuses": [],
+      "candidateFailures": {
+        "B1": [
+          "in-garage",
+          "lift-witness",
+          "occupancy-window"
+        ],
+        "B2": [
+          "in-garage",
+          "lift-witness"
+        ],
+        "B3": [
+          "in-garage",
+          "garage-match",
+          "lift-capability",
+          "lift-witness",
+          "energy-sufficiency"
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "at": 225,
+      "name": "handover-T9-B2",
+      "summary": "B2 凭车牌到库、电量 [23.5,24.5] 与 T9 现场升降见证完成交接受理",
+      "ok": true,
+      "blockers": []
+    },
+    {
+      "seq": 8,
+      "at": 225,
+      "name": "check-gun-GW1-B2",
+      "summary": "交接前核对 GW1/cp9 已由 b5 释放、设施可用、功率与并发受限",
+      "ok": true,
+      "blockers": []
+    },
+    {
+      "seq": 9,
+      "at": 236,
+      "name": "charge-B2-b6",
+      "summary": "B2 在释放后的 cp9 枪位实充 [2.5,2.8]kWh，车载互证，光伏 s12 [1.2,1.5] 可追溯归属 T9"
+    },
+    {
+      "seq": 10,
+      "at": 238,
+      "name": "dispatch-T9-B2",
+      "summary": "T9 于 t=238 由交接后的 B2/D8 出库并出具凭据",
+      "deliveryId": "DLV-T9",
+      "carbonId": "CRB-T9",
+      "pv": {
+        "lo": 1.2,
+        "hi": 1.5
+      }
+    },
+    {
+      "seq": 11,
+      "at": 277,
+      "name": "T10-energy-before",
+      "summary": "B3 初始可证下界 12.0 < 需用 13.0（路线上界9+保底4），必须补电",
+      "ok": false,
+      "energyCheck": {
+        "code": "energy-sufficiency",
+        "ok": false,
+        "detail": {
+          "snapshotAt": 276,
+          "energyInterval": {
+            "lo": 12,
+            "hi": 13
+          },
+          "provableKwh": 12,
+          "requiredKwh": {
+            "lo": 11,
+            "hi": 13
+          },
+          "marginKwh": -1,
+          "routeInterval": [
+            7,
+            9
+          ],
+          "reserveKWh": 4
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "at": 277,
+      "name": "check-GE1-B3",
+      "summary": "东车库 GE1 单枪并发与 22kW 枪口上限核对",
+      "ok": true,
+      "blockers": []
+    },
+    {
+      "seq": 13,
+      "at": 288,
+      "name": "charge-B3-b7",
+      "summary": "B3 在东车库 GE1 由光伏 s20 补电 [1.5,1.8] 分量，枪侧 [2.0,2.2] 与车载互证"
+    },
+    {
+      "seq": 14,
+      "at": 288,
+      "name": "T10-grid-denied",
+      "summary": "T10 gridAllowed=false，市电补齐请求被学校政策拒绝",
+      "denied": {
+        "code": "POLICY_DENIED",
+        "message": "班次 T10 不允许市电补齐（gridAllowed=false）"
+      }
+    },
+    {
+      "seq": 15,
+      "at": 292,
+      "name": "dispatch-T10-B3",
+      "summary": "T10 于 t=292 由 B3/D9 在东车库出库，光伏份额归属 T10",
+      "deliveryId": "DLV-T10",
+      "carbonId": "CRB-T10",
+      "pv": {
+        "lo": 1.5,
+        "hi": 1.8
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "id": "DLV-T7",
+      "kind": "trip-delivery",
+      "title": "班次交付凭据",
+      "tripId": "T7",
+      "busId": "B2",
+      "busModel": {
+        "lift": true,
+        "places": 6,
+        "garage": "west"
+      },
+      "driverId": "D8",
+      "departedAt": 193,
+      "window": {
+        "earliest": 182,
+        "latest": 209
+      },
+      "routeKWh": [
+        11,
+        13
+      ],
+      "reserveKWh": 5,
+      "energyEvidence": {
+        "at": 151,
+        "epoch": "g7",
+        "interval": {
+          "lo": 20,
+          "hi": 21
+        },
+        "provableKwh": 20
+      },
+      "requiredKwh": {
+        "lo": 16,
+        "hi": 18
+      },
+      "checks": [
+        {
+          "code": "time-window",
+          "ok": true
+        },
+        {
+          "code": "assignment",
+          "ok": true
+        },
+        {
+          "code": "in-garage",
+          "ok": true
+        },
+        {
+          "code": "garage-match",
+          "ok": true
+        },
+        {
+          "code": "lift-capability",
+          "ok": true
+        },
+        {
+          "code": "lift-witness",
+          "ok": true
+        },
+        {
+          "code": "seat-capacity",
+          "ok": true
+        },
+        {
+          "code": "driver-assignment",
+          "ok": true
+        },
+        {
+          "code": "driver-consistency",
+          "ok": true
+        },
+        {
+          "code": "energy-sufficiency",
+          "ok": true
+        },
+        {
+          "code": "occupancy-window",
+          "ok": true
+        }
+      ],
+      "source": "device-dispatch",
+      "issuedAt": 193,
+      "issuedBy": "yard-west"
+    },
+    {
+      "id": "CRB-T7",
+      "kind": "carbon-account",
+      "title": "碳账户核销凭据",
+      "tripId": "T7",
+      "busId": "B2",
+      "driverId": "D8",
+      "issuedAt": 193,
+      "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+      "pv": {
+        "interval": {
+          "lo": 0,
+          "hi": 0
+        },
+        "lines": []
+      },
+      "grid": {
+        "interval": {
+          "lo": 0,
+          "hi": 0
+        },
+        "lines": []
+      },
+      "adjustmentVouchers": [],
+      "underRecorded": false,
+      "overRecordedCorrected": false,
+      "skippedSessions": []
+    },
+    {
+      "id": "DLV-T8",
+      "kind": "trip-delivery",
+      "title": "班次交付凭据",
+      "tripId": "T8",
+      "busId": "B1",
+      "busModel": {
+        "lift": true,
+        "places": 10,
+        "garage": "west"
+      },
+      "driverId": "D7",
+      "departedAt": 212,
+      "window": {
+        "earliest": 212,
+        "latest": 243
+      },
+      "routeKWh": [
+        9,
+        11
+      ],
+      "reserveKWh": 5,
+      "energyEvidence": {
+        "at": 205,
+        "epoch": "e9",
+        "interval": {
+          "lo": 20.7,
+          "hi": 21.2
+        },
+        "provableKwh": 20.7
+      },
+      "requiredKwh": {
+        "lo": 14,
+        "hi": 16
+      },
+      "checks": [
+        {
+          "code": "time-window",
+          "ok": true
+        },
+        {
+          "code": "assignment",
+          "ok": true
+        },
+        {
+          "code": "in-garage",
+          "ok": true
+        },
+        {
+          "code": "garage-match",
+          "ok": true
+        },
+        {
+          "code": "lift-capability",
+          "ok": true
+        },
+        {
+          "code": "lift-witness",
+          "ok": true
+        },
+        {
+          "code": "seat-capacity",
+          "ok": true
+        },
+        {
+          "code": "driver-assignment",
+          "ok": true
+        },
+        {
+          "code": "driver-consistency",
+          "ok": true
+        },
+        {
+          "code": "energy-sufficiency",
+          "ok": true
+        },
+        {
+          "code": "occupancy-window",
+          "ok": true
+        }
+      ],
+      "source": "operator-dispatch",
+      "issuedAt": 212,
+      "issuedBy": "值班员"
+    },
+    {
+      "id": "CRB-T8",
+      "kind": "carbon-account",
+      "title": "碳账户核销凭据",
+      "tripId": "T8",
+      "busId": "B1",
+      "driverId": "D7",
+      "issuedAt": 212,
+      "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+      "pv": {
+        "interval": {
+          "lo": 0.8,
+          "hi": 1.5
+        },
+        "lines": [
+          {
+            "sourceId": "s7r",
+            "device": "PV-west",
+            "generationId": "GW1/cp9/b4/B1",
+            "gunKey": "cp9",
+            "portId": "GW1",
+            "time": {
+              "from": 99,
+              "to": 110
+            },
+            "sourceInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "attributedInterval": {
+              "lo": 0.2,
+              "hi": 0.6
+            },
+            "replacement": {
+              "replacedId": "s7",
+              "replacementId": "s7r",
+              "deltaInterval": {
+                "lo": -0.9,
+                "hi": -0.9
+              },
+              "direction": "correction-down"
+            }
+          },
+          {
+            "sourceId": "s10r",
+            "device": "PV-west",
+            "generationId": "GW1/cp9/b5/B1",
+            "gunKey": "cp9",
+            "portId": "GW1",
+            "time": {
+              "from": 199,
+              "to": 205
+            },
+            "sourceInterval": {
+              "lo": 0.6,
+              "hi": 0.9
+            },
+            "attributedInterval": {
+              "lo": 0.6,
+              "hi": 0.9
+            },
+            "replacement": {
+              "replacedId": "s10",
+              "replacementId": "s10r",
+              "deltaInterval": {
+                "lo": -1.4,
+                "hi": -1.4
+              },
+              "direction": "correction-down"
+            }
+          }
+        ]
+      },
+      "grid": {
+        "interval": {
+          "lo": 1.6,
+          "hi": 1.9
+        },
+        "lines": [
+          {
+            "sourceId": "s11",
+            "device": "GRID-west",
+            "generationId": "GW1/cp9/b5/B1",
+            "gunKey": "cp9",
+            "portId": "GW1",
+            "time": {
+              "from": 199,
+              "to": 205
+            },
+            "sourceInterval": {
+              "lo": 1.6,
+              "hi": 1.9
+            },
+            "attributedInterval": {
+              "lo": 1.6,
+              "hi": 1.9
+            }
+          }
+        ]
+      },
+      "adjustmentVouchers": [
+        {
+          "kind": "carbon-source-correction",
+          "voucherId": "CRJ-s7r",
+          "replacedId": "s7",
+          "replacementId": "s7r",
+          "deltaInterval": {
+            "lo": -0.9,
+            "hi": -0.9
+          },
+          "direction": "correction-down",
+          "tripId": "T8",
+          "busId": "B1"
+        },
+        {
+          "kind": "carbon-source-correction",
+          "voucherId": "CRJ-s10r",
+          "replacedId": "s10",
+          "replacementId": "s10r",
+          "deltaInterval": {
+            "lo": -1.4,
+            "hi": -1.4
+          },
+          "direction": "correction-down",
+          "tripId": "T8",
+          "busId": "B1"
+        }
+      ],
+      "underRecorded": false,
+      "overRecordedCorrected": true,
+      "skippedSessions": []
+    },
+    {
+      "id": "DLV-T9",
+      "kind": "trip-delivery",
+      "title": "班次交付凭据",
+      "tripId": "T9",
+      "busId": "B2",
+      "busModel": {
+        "lift": true,
+        "places": 6,
+        "garage": "west"
+      },
+      "driverId": "D8",
+      "departedAt": 238,
+      "window": {
+        "earliest": 225,
+        "latest": 265
+      },
+      "routeKWh": [
+        10,
+        12
+      ],
+      "reserveKWh": 5,
+      "energyEvidence": {
+        "at": 232,
+        "epoch": "g7",
+        "interval": {
+          "lo": 26.5,
+          "hi": 27.2
+        },
+        "provableKwh": 26.5
+      },
+      "requiredKwh": {
+        "lo": 15,
+        "hi": 17
+      },
+      "checks": [
+        {
+          "code": "time-window",
+          "ok": true
+        },
+        {
+          "code": "assignment",
+          "ok": true
+        },
+        {
+          "code": "in-garage",
+          "ok": true
+        },
+        {
+          "code": "garage-match",
+          "ok": true
+        },
+        {
+          "code": "lift-capability",
+          "ok": true
+        },
+        {
+          "code": "lift-witness",
+          "ok": true
+        },
+        {
+          "code": "seat-capacity",
+          "ok": true
+        },
+        {
+          "code": "driver-assignment",
+          "ok": true
+        },
+        {
+          "code": "driver-consistency",
+          "ok": true
+        },
+        {
+          "code": "energy-sufficiency",
+          "ok": true
+        },
+        {
+          "code": "occupancy-window",
+          "ok": true
+        }
+      ],
+      "source": "operator-dispatch",
+      "issuedAt": 238,
+      "issuedBy": "值班员"
+    },
+    {
+      "id": "CRB-T9",
+      "kind": "carbon-account",
+      "title": "碳账户核销凭据",
+      "tripId": "T9",
+      "busId": "B2",
+      "driverId": "D8",
+      "issuedAt": 238,
+      "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+      "pv": {
+        "interval": {
+          "lo": 1.2,
+          "hi": 1.5
+        },
+        "lines": [
+          {
+            "sourceId": "s12",
+            "device": "PV-west",
+            "generationId": "GW1/cp9/b6/B2",
+            "gunKey": "cp9",
+            "portId": "GW1",
+            "time": {
+              "from": 226,
+              "to": 232
+            },
+            "sourceInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "attributedInterval": {
+              "lo": 1.2,
+              "hi": 1.5
+            },
+            "replacement": null
+          }
+        ]
+      },
+      "grid": {
+        "interval": {
+          "lo": 0,
+          "hi": 0
+        },
+        "lines": []
+      },
+      "adjustmentVouchers": [],
+      "underRecorded": false,
+      "overRecordedCorrected": false,
+      "skippedSessions": []
+    },
+    {
+      "id": "DLV-T10",
+      "kind": "trip-delivery",
+      "title": "班次交付凭据",
+      "tripId": "T10",
+      "busId": "B3",
+      "busModel": {
+        "lift": false,
+        "places": 12,
+        "garage": "east"
+      },
+      "driverId": "D9",
+      "departedAt": 292,
+      "window": {
+        "earliest": 290,
+        "latest": 330
+      },
+      "routeKWh": [
+        7,
+        9
+      ],
+      "reserveKWh": 4,
+      "energyEvidence": {
+        "at": 284,
+        "epoch": "h1",
+        "interval": {
+          "lo": 14.2,
+          "hi": 15
+        },
+        "provableKwh": 14.2
+      },
+      "requiredKwh": {
+        "lo": 11,
+        "hi": 13
+      },
+      "checks": [
+        {
+          "code": "time-window",
+          "ok": true
+        },
+        {
+          "code": "assignment",
+          "ok": true
+        },
+        {
+          "code": "in-garage",
+          "ok": true
+        },
+        {
+          "code": "garage-match",
+          "ok": true
+        },
+        {
+          "code": "lift-capability",
+          "ok": true
+        },
+        {
+          "code": "seat-capacity",
+          "ok": true
+        },
+        {
+          "code": "driver-assignment",
+          "ok": true
+        },
+        {
+          "code": "driver-consistency",
+          "ok": true
+        },
+        {
+          "code": "energy-sufficiency",
+          "ok": true
+        },
+        {
+          "code": "occupancy-window",
+          "ok": true
+        }
+      ],
+      "source": "operator-dispatch",
+      "issuedAt": 292,
+      "issuedBy": "值班员"
+    },
+    {
+      "id": "CRB-T10",
+      "kind": "carbon-account",
+      "title": "碳账户核销凭据",
+      "tripId": "T10",
+      "busId": "B3",
+      "driverId": "D9",
+      "issuedAt": 292,
+      "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+      "pv": {
+        "interval": {
+          "lo": 1.5,
+          "hi": 1.8
+        },
+        "lines": [
+          {
+            "sourceId": "s20",
+            "device": "PV-east",
+            "generationId": "GE1/cp11/b7/B3",
+            "gunKey": "cp11",
+            "portId": "GE1",
+            "time": {
+              "from": 278,
+              "to": 284
+            },
+            "sourceInterval": {
+              "lo": 1.5,
+              "hi": 1.8
+            },
+            "attributedInterval": {
+              "lo": 1.5,
+              "hi": 1.8
+            },
+            "replacement": null
+          }
+        ]
+      },
+      "grid": {
+        "interval": {
+          "lo": 0,
+          "hi": 0
+        },
+        "lines": []
+      },
+      "adjustmentVouchers": [],
+      "underRecorded": false,
+      "overRecordedCorrected": false,
+      "skippedSessions": []
+    }
+  ]
+}

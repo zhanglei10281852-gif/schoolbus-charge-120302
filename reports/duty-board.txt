@@ -1,0 +1,116 @@
+════════════════════ 校车接驳值班看板 ════════════════════
+时间轴时刻 t=292 分钟｜来件 37 条｜车辆 3｜枪口 3｜班次 4
+
+【数据核对提示】
+  ! [gateway-offline] 车载网关 B1 于 126 分钟失联，补报回执需按代次核对
+  ! [source-replacement] 来源 s7r 替换 s7（99-110），旧记录不重复计量
+  ! [source-replacement] 来源 s10r 替换 s10（199-205），旧记录不重复计量
+  ! [power-source-switched] 班次 T8（B1）于 211 分钟换用 grid 电源：光伏更正后实供偏低，T8 已预约且 gridAllowed，时限内换市电补齐
+  ! [plate-only-read] 读头 yard-west 只报告车牌 B2，司机交接需另行核对
+  ! [stale-bind-replay] 迟到重送的旧插枪回执 GW1/cp6/b2/B2（观察 61，收件 143）无对应电量/车载反馈，已排除出当前占用与计量
+  ! [source-superseded] 来源 s7 已被 s7r 替换，计量时排除旧记录
+  ! [source-superseded] 来源 s10 已被 s10r 替换，计量时排除旧记录
+
+【班次办理】
+● T7 west库 窗口[182,209] 路线用能[11, 13]kWh 回库保底5 升降要求 最少座位5 市电允许补齐
+  受理: B2 / 司机 D8（witness）→ 可发车
+    ✓ time-window
+    ✓ assignment
+    ✓ in-garage
+    ✓ garage-match
+    ✓ lift-capability
+    ✓ lift-witness
+    ✓ seat-capacity
+    ✓ driver-assignment
+    ✓ driver-consistency
+    ✓ energy-sufficiency
+    ✓ occupancy-window
+  凭据 DLV-T7: B2/D8 于 t=193 出库
+  碳凭据 CRB-T7: 光伏归属 0kWh，无来源更正
+
+● T8 west库 窗口[212,243] 路线用能[9, 11]kWh 回库保底5 升降要求 最少座位6 市电允许补齐
+  受理: B1 / 司机 D7（assignment）→ 可发车
+    ✓ time-window
+    ✓ assignment
+    ✓ in-garage
+    ✓ garage-match
+    ✓ lift-capability
+    ✓ lift-witness
+    ✓ seat-capacity
+    ✓ driver-assignment
+    ✓ driver-consistency
+    ✓ energy-sufficiency
+    ✓ occupancy-window
+  凭据 DLV-T8: B1/D7 于 t=212 出库
+  碳凭据 CRB-T8: 光伏归属 [0.8, 1.5]kWh，更正凭证 CRJ-s7r(correction-down -0.9kWh)、CRJ-s10r(correction-down -1.4kWh)
+
+● T9 west库 窗口[225,265] 路线用能[10, 12]kWh 回库保底5 升降要求 最少座位6 市电允许补齐
+  受理: B2 / 司机 D8（assignment）→ 可发车
+    ✓ time-window
+    ✓ assignment
+    ✓ in-garage
+    ✓ garage-match
+    ✓ lift-capability
+    ✓ lift-witness
+    ✓ seat-capacity
+    ✓ driver-assignment
+    ✓ driver-consistency
+    ✓ energy-sufficiency
+    ✓ occupancy-window
+  凭据 DLV-T9: B2/D8 于 t=238 出库
+  碳凭据 CRB-T9: 光伏归属 [1.2, 1.5]kWh，无来源更正
+
+● T10 east库 窗口[290,330] 路线用能[7, 9]kWh 回库保底4 升降不要求 最少座位4 市电不允许
+  受理: B3 / 司机 D9（assignment）→ 可发车
+    ✓ time-window
+    ✓ assignment
+    ✓ in-garage
+    ✓ garage-match
+    ✓ lift-capability
+    ✓ seat-capacity
+    ✓ driver-assignment
+    ✓ driver-consistency
+    ✓ energy-sufficiency
+    ✓ occupancy-window
+  凭据 DLV-T10: B3/D9 于 t=292 出库
+  碳凭据 CRB-T10: 光伏归属 [1.5, 1.8]kWh，无来源更正
+
+【车辆交班视图】
+○ B1（west库，有升降设施，10座，回库保底5kWh） 在库:否(最近离场 t=212)
+  最新可证电量 t=205(e9) [20.7, 21.2]kWh；扣除保底后可接驳路线余量 [15.7, 16.2]kWh
+  可覆盖班次: T7, T8, T9
+  充电代次 GW1/cp9/b4/B1 [98→184] 状态=closed/corroborated 可证充入=[1.2, 1.5]kWh 光伏归属 s7r:[0.2, 0.6]kWh
+  充电代次 GW1/cp9/b5/B1 [199→206] 状态=closed/corroborated 可证充入=[2.4, 2.6]kWh 光伏归属 s10r:[0.6, 0.9]kWh 市电 s11:[1.6, 1.9]kWh
+  班次记录: T8(accepted/D7@196)；T8(delivered/D7@212)
+○ B2（west库，有升降设施，6座，回库保底5kWh） 在库:否(最近离场 t=238)
+  最新可证电量 t=232(g7) [26.5, 27.2]kWh；扣除保底后可接驳路线余量 [21.5, 22.2]kWh
+  可覆盖班次: T7, T8, T9
+  充电代次 GW1/cp6/b2/B2 [61→未关闭] 状态=staleReplay/no-energy 可证充入=无证据
+  充电代次 GW1/cp9/b6/B2 [226→233] 状态=closed/corroborated 可证充入=[2.5, 2.8]kWh 光伏归属 s12:[1.2, 1.5]kWh
+  班次记录: T9(accepted/D8@225)；T7(dispatched-device/D8@193)；T7(delivered/D8@193)；T9(delivered/D8@238)
+○ B3（east库，无升降，12座，回库保底4kWh） 在库:否(最近离场 t=292)
+  最新可证电量 t=284(h1) [14.2, 15]kWh；扣除保底后可接驳路线余量 [10.2, 11]kWh
+  可覆盖班次: T10
+  充电代次 GE1/cp11/b7/B3 [278→285] 状态=closed/corroborated 可证充入=[2, 2.2]kWh 光伏归属 s20:[1.5, 1.8]kWh
+  班次记录: T10(accepted/D9@289)；T10(delivered/D9@292)
+
+【枪口/枪位】
+◆ GW1（west库，上限28kW，升降专用位）设施:可用
+    - GW1/cp6/b2/B2: staleReplay/no-energy 可证=无证据 活跃=false
+    - GW1/cp9/b4/B1: closed/corroborated 可证=[1.2, 1.5]kWh 活跃=false
+    - GW1/cp9/b5/B1: closed/corroborated 可证=[2.4, 2.6]kWh 活跃=false
+    - GW1/cp9/b6/B2: closed/corroborated 可证=[2.5, 2.8]kWh 活跃=false
+◆ GW2（west库，上限24kW）设施:可用
+◆ GE1（east库，上限22kW）设施:可用
+    - GE1/cp11/b7/B3: closed/corroborated 可证=[2, 2.2]kWh 活跃=false
+
+【凭据清单】
+  DLV-T7 班次交付 T7 B2/D8 出库t=193
+  CRB-T7 碳账户 T7/B2 光伏0kWh 市电0kWh 更正0份
+  DLV-T8 班次交付 T8 B1/D7 出库t=212
+  CRB-T8 碳账户 T8/B1 光伏[0.8, 1.5]kWh 市电[1.6, 1.9]kWh 更正2份
+  DLV-T9 班次交付 T9 B2/D8 出库t=238
+  CRB-T9 碳账户 T9/B2 光伏[1.2, 1.5]kWh 市电0kWh 更正0份
+  DLV-T10 班次交付 T10 B3/D9 出库t=292
+  CRB-T10 碳账户 T10/B3 光伏[1.5, 1.8]kWh 市电0kWh 更正0份
+══════════════════════════════════════════════════════════

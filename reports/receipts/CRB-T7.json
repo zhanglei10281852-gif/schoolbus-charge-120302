@@ -1,0 +1,28 @@
+{
+  "id": "CRB-T7",
+  "kind": "carbon-account",
+  "title": "碳账户核销凭据",
+  "tripId": "T7",
+  "busId": "B2",
+  "driverId": "D8",
+  "issuedAt": 193,
+  "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+  "pv": {
+    "interval": {
+      "lo": 0,
+      "hi": 0
+    },
+    "lines": []
+  },
+  "grid": {
+    "interval": {
+      "lo": 0,
+      "hi": 0
+    },
+    "lines": []
+  },
+  "adjustmentVouchers": [],
+  "underRecorded": false,
+  "overRecordedCorrected": false,
+  "skippedSessions": []
+}

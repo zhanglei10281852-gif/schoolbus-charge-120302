@@ -1,0 +1,132 @@
+{
+  "id": "CRB-T8",
+  "kind": "carbon-account",
+  "title": "碳账户核销凭据",
+  "tripId": "T8",
+  "busId": "B1",
+  "driverId": "D7",
+  "issuedAt": 212,
+  "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+  "pv": {
+    "interval": {
+      "lo": 0.8,
+      "hi": 1.5
+    },
+    "lines": [
+      {
+        "sourceId": "s7r",
+        "device": "PV-west",
+        "generationId": "GW1/cp9/b4/B1",
+        "gunKey": "cp9",
+        "portId": "GW1",
+        "time": {
+          "from": 99,
+          "to": 110
+        },
+        "sourceInterval": {
+          "lo": 0.2,
+          "hi": 0.6
+        },
+        "attributedInterval": {
+          "lo": 0.2,
+          "hi": 0.6
+        },
+        "replacement": {
+          "replacedId": "s7",
+          "replacementId": "s7r",
+          "deltaInterval": {
+            "lo": -0.9,
+            "hi": -0.9
+          },
+          "direction": "correction-down"
+        }
+      },
+      {
+        "sourceId": "s10r",
+        "device": "PV-west",
+        "generationId": "GW1/cp9/b5/B1",
+        "gunKey": "cp9",
+        "portId": "GW1",
+        "time": {
+          "from": 199,
+          "to": 205
+        },
+        "sourceInterval": {
+          "lo": 0.6,
+          "hi": 0.9
+        },
+        "attributedInterval": {
+          "lo": 0.6,
+          "hi": 0.9
+        },
+        "replacement": {
+          "replacedId": "s10",
+          "replacementId": "s10r",
+          "deltaInterval": {
+            "lo": -1.4,
+            "hi": -1.4
+          },
+          "direction": "correction-down"
+        }
+      }
+    ]
+  },
+  "grid": {
+    "interval": {
+      "lo": 1.6,
+      "hi": 1.9
+    },
+    "lines": [
+      {
+        "sourceId": "s11",
+        "device": "GRID-west",
+        "generationId": "GW1/cp9/b5/B1",
+        "gunKey": "cp9",
+        "portId": "GW1",
+        "time": {
+          "from": 199,
+          "to": 205
+        },
+        "sourceInterval": {
+          "lo": 1.6,
+          "hi": 1.9
+        },
+        "attributedInterval": {
+          "lo": 1.6,
+          "hi": 1.9
+        }
+      }
+    ]
+  },
+  "adjustmentVouchers": [
+    {
+      "kind": "carbon-source-correction",
+      "voucherId": "CRJ-s7r",
+      "replacedId": "s7",
+      "replacementId": "s7r",
+      "deltaInterval": {
+        "lo": -0.9,
+        "hi": -0.9
+      },
+      "direction": "correction-down",
+      "tripId": "T8",
+      "busId": "B1"
+    },
+    {
+      "kind": "carbon-source-correction",
+      "voucherId": "CRJ-s10r",
+      "replacedId": "s10",
+      "replacementId": "s10r",
+      "deltaInterval": {
+        "lo": -1.4,
+        "hi": -1.4
+      },
+      "direction": "correction-down",
+      "tripId": "T8",
+      "busId": "B1"
+    }
+  ],
+  "underRecorded": false,
+  "overRecordedCorrected": true,
+  "skippedSessions": []
+}

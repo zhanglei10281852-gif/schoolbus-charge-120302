@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "duty": "./bin/duty.mjs"
+  },
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "replay": "node bin/duty.mjs replay",
+    "demo": "node bin/duty.mjs demo",
+    "start": "node bin/duty.mjs serve",
+    "inspect": "node inspect-inputs.mjs"
   }
 }

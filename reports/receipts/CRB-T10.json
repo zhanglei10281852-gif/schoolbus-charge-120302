@@ -1,0 +1,49 @@
+{
+  "id": "CRB-T10",
+  "kind": "carbon-account",
+  "title": "碳账户核销凭据",
+  "tripId": "T10",
+  "busId": "B3",
+  "driverId": "D9",
+  "issuedAt": 292,
+  "convention": "仅把沿 来源区间→充电代次(枪口/代次/车/时间)→本班次 可追溯链核销的光伏计入活动账户；replaces 以最新更正为准，旧记录不重复计量；市电补齐只记电源分量，不生成光伏份额。",
+  "pv": {
+    "interval": {
+      "lo": 1.5,
+      "hi": 1.8
+    },
+    "lines": [
+      {
+        "sourceId": "s20",
+        "device": "PV-east",
+        "generationId": "GE1/cp11/b7/B3",
+        "gunKey": "cp11",
+        "portId": "GE1",
+        "time": {
+          "from": 278,
+          "to": 284
+        },
+        "sourceInterval": {
+          "lo": 1.5,
+          "hi": 1.8
+        },
+        "attributedInterval": {
+          "lo": 1.5,
+          "hi": 1.8
+        },
+        "replacement": null
+      }
+    ]
+  },
+  "grid": {
+    "interval": {
+      "lo": 0,
+      "hi": 0
+    },
+    "lines": []
+  },
+  "adjustmentVouchers": [],
+  "underRecorded": false,
+  "overRecordedCorrected": false,
+  "skippedSessions": []
+}

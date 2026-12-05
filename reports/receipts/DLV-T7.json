@@ -1,0 +1,85 @@
+{
+  "id": "DLV-T7",
+  "kind": "trip-delivery",
+  "title": "班次交付凭据",
+  "tripId": "T7",
+  "busId": "B2",
+  "busModel": {
+    "lift": true,
+    "places": 6,
+    "garage": "west"
+  },
+  "driverId": "D8",
+  "departedAt": 193,
+  "window": {
+    "earliest": 182,
+    "latest": 209
+  },
+  "routeKWh": [
+    11,
+    13
+  ],
+  "reserveKWh": 5,
+  "energyEvidence": {
+    "at": 151,
+    "epoch": "g7",
+    "interval": {
+      "lo": 20,
+      "hi": 21
+    },
+    "provableKwh": 20
+  },
+  "requiredKwh": {
+    "lo": 16,
+    "hi": 18
+  },
+  "checks": [
+    {
+      "code": "time-window",
+      "ok": true
+    },
+    {
+      "code": "assignment",
+      "ok": true
+    },
+    {
+      "code": "in-garage",
+      "ok": true
+    },
+    {
+      "code": "garage-match",
+      "ok": true
+    },
+    {
+      "code": "lift-capability",
+      "ok": true
+    },
+    {
+      "code": "lift-witness",
+      "ok": true
+    },
+    {
+      "code": "seat-capacity",
+      "ok": true
+    },
+    {
+      "code": "driver-assignment",
+      "ok": true
+    },
+    {
+      "code": "driver-consistency",
+      "ok": true
+    },
+    {
+      "code": "energy-sufficiency",
+      "ok": true
+    },
+    {
+      "code": "occupancy-window",
+      "ok": true
+    }
+  ],
+  "source": "device-dispatch",
+  "issuedAt": 193,
+  "issuedBy": "yard-west"
+}
